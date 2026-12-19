@@ -517,7 +517,6 @@ def main() -> int:
             for j in range(m_ub + 1)
         )
         assert lifted_count == delta(n_ub, m_ub)
-        # Verify Bajnok 1998 counterexample at m=4 explicitly (235678 < 1235678)
         ub_checked.append({"m": m_ub, "lifted_chains_at_3m": lifted_count})
     results["upper_bound_replacement_verified"] = ub_checked
 

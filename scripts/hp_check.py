@@ -43,8 +43,8 @@ def main() -> int:
             {
                 "m": m,
                 "n": n,
-                "beta_2m_plus_1": mp.nstr(beta, 12),
-                "c1_plus_n_c2": mp.nstr(lym_bound, 12),
+                "launch_lower_bound_ratio": mp.nstr(beta, 12),
+                "rho1_plus_n_rho2": mp.nstr(lym_bound, 12),
                 "margin": mp.nstr(beta - lym_bound, 12),
             }
         )

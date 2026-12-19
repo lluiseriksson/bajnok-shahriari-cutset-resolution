@@ -65,7 +65,7 @@ def check_table_cells(tex: str, data: dict) -> None:
     thr_block = m_thr.group(1)
     for m_val, v2m, vfull in [
         (1, 4, 4),
-        (2, 6, 13),
+        (2, 7, 13),
         (3, 20, 25),
         (4, 93, 96),
         (5, 1839, 1841),
