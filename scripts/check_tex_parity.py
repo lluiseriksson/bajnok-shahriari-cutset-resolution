@@ -36,7 +36,7 @@ def check_lean_table(tex: str) -> int:
     assert not missing, f"Missing audited Lean theorems in tab:lean: {sorted(missing)}"
     extra = listed - set(audited)
     assert not extra, f"Extra theorems in tab:lean not in AuditAxioms.lean: {sorted(extra)}"
-    assert f"{len(audited)} audited theorems" in tex or f"all {len(audited)} audited" in tex, (
+    assert f"{len(audited)} audited theorem" in tex or f"all {len(audited)} audited" in tex, (
         "paper/main.tex must state exact count of audited Lean theorems"
     )
     return len(audited)

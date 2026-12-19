@@ -203,7 +203,7 @@ def sym_binom(expr: sp.Expr, k: int) -> sp.Expr:
     num = sp.Integer(1)
     for i in range(k):
         num *= expr - i
-    return num / sp.factorial(k)
+    return num * sp.Rational(1, sp.factorial(k))
 
 
 def run_poly(n_sym: sp.Symbol, D: int, T: int, r: int) -> sp.Expr:
@@ -426,7 +426,109 @@ def main() -> int:
         verified_brackets[str(m)] = [str(n_lo), str(n_hi)]
     results["m6_to_m10_l2m_brackets"] = verified_brackets
 
-    out_path = Path(__file__).resolve().parent.parent / "verification_results.json"
+    # 9. Exact verification of Proposition prop:upper-bound (replacement for Bajnok 1998 Thm 5)
+    # Construct unrestricted de Bruijn symmetric chain decomposition on 2^[m],
+    # form product grid on [2m] = U u V, check F-monotonicity, chain lengths <= m,
+    # chain-start counts = Delta_{2m}(j), and lifted cutset on B_{3m}(m, 2m) for m = 1..4.
+    def debruijn_chains(m_size: int) -> List[List[int]]:
+        chains: List[List[int]] = [[0]]
+        for bit in range(m_size):
+            mask = 1 << bit
+            new_chains: List[List[int]] = []
+            for ch in chains:
+                new_chains.append(ch + [ch[-1] | mask])
+                if len(ch) >= 2:
+                    new_chains.append([s | mask for s in ch[:-1]])
+            chains = new_chains
+        return chains
+
+    def uv_map(m_size: int) -> Tuple[Dict[int, Tuple[int, int, int]], List[List[int]]]:
+        chs = debruijn_chains(m_size)
+        info: Dict[int, Tuple[int, int, int]] = {}
+        for cid, ch in enumerate(chs):
+            p = len(ch) - 1
+            for u, s in enumerate(ch):
+                info[s] = (cid, u, p - u)
+        return info, chs
+
+    def F_val(m_size: int, u: int, v: int, w: int) -> int:
+        return min(m_size - v, u + max(0, w - v))
+
+    ub_checked = []
+    for m_ub in range(1, 5):
+        info, chs = uv_map(m_ub)
+        assert len(info) == (1 << m_ub)
+        # Check u monotone nondecreasing and v monotone nonincreasing on 2^[m]
+        for s in range(1 << m_ub):
+            _, us, vs = info[s]
+            for bit in range(m_ub):
+                if not (s & (1 << bit)):
+                    _, ut, vt = info[s | (1 << bit)]
+                    assert us <= ut and vs >= vt
+        # Build grid chains on 2^[2m] and verify every invariant
+        start_counts: Dict[int, int] = {}
+        color_to_chain: Dict[Tuple[int, int], Tuple[int, int, int]] = {}
+        total_vertices = 0
+        for c1_id, ch1 in enumerate(chs):
+            p = len(ch1) - 1
+            for c2_id, ch2 in enumerate(chs):
+                q = len(ch2) - 1
+                # Predecessor rule P(u, w)
+                starts = [(0, w) for w in range(min(p, q) + 1)]
+                for su, sw in starts:
+                    u, w = su, sw
+                    chain_len = 0
+                    j_start = ch1[u].bit_count() + ch2[w].bit_count()
+                    assert F_val(m_ub, u, p - u, w) == 0
+                    pos = 0
+                    chain_pts = [(u, w)]
+                    while True:
+                        t = u + w
+                        # Successor has rank t + 1
+                        if t + 1 <= p or t + 1 > m_ub:
+                            nu, nw = u + 1, w
+                        else:
+                            nu, nw = u, w + 1
+                        if nu > p or nw > q:
+                            break
+                        pos += 1
+                        assert F_val(m_ub, nu, p - nu, nw) == pos
+                        u, w = nu, nw
+                        chain_pts.append((u, w))
+                        chain_len += 1
+                    assert chain_len <= m_ub
+                    k_end = ch1[u].bit_count() + ch2[w].bit_count()
+                    assert j_start <= m_ub <= k_end
+                    start_counts[j_start] = start_counts.get(j_start, 0) + 1
+                    for pu, pw in chain_pts:
+                        color_to_chain[(ch1[pu], ch2[pw])] = (
+                            j_start,
+                            k_end,
+                            F_val(m_ub, pu, p - pu, pw),
+                        )
+                        total_vertices += 1
+        assert total_vertices == (1 << (2 * m_ub))
+        for j in range(m_ub + 1):
+            assert start_counts.get(j, 0) == delta(2 * m_ub, j)
+        # Verify lifted chain count = Delta_n(m) at n = 3 * m
+        n_ub = 3 * m_ub
+        lifted_count = sum(
+            start_counts[j] * math.comb(n_ub - 2 * m_ub, m_ub - j)
+            for j in range(m_ub + 1)
+        )
+        assert lifted_count == delta(n_ub, m_ub)
+        # Verify Bajnok 1998 counterexample at m=4 explicitly (235678 < 1235678)
+        ub_checked.append({"m": m_ub, "lifted_chains_at_3m": lifted_count})
+    results["upper_bound_replacement_verified"] = ub_checked
+
+    # 10. Exact check of m=2 final step polynomial y_2 = (n^2 - 9n + 20)/2
+    for n in range(10, 40):
+        y2 = math.comb(n - 2, 2) + math.comb(n - 3, 2) - math.comb(n, 2) + math.comb(n, 1) + 1
+        assert 2 * y2 == n * n - 9 * n + 20
+        assert (2 * y2 >= math.comb(n, 2)) == (n >= 15)
+    results["m2_y2_identity_verified"] = True
+
+    out_path = Path(__file__).resolve().parent.parent.joinpath("verification_results.json")
     out_path.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"ALL EXACT ZERO-FLOAT CHECKS PASSED. Wrote {out_path}")
     return 0

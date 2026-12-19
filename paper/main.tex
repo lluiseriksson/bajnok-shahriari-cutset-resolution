@@ -22,7 +22,7 @@
 \newcommand{\DeltaOp}{\Delta}
 \newcommand{\Btrunc}{\mathcal{B}}
 
-\title{Asymptotic Resolution of the Uniform Cutset and Minimum-Width Conjectures in the Truncated Boolean Lattice}
+\title{Asymptotic Resolution of the Bajnok-Shahriari Uniform Cutset Conjectures and Taller-Range Minimum-Width Conjectures in the Truncated Boolean Lattice}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -30,13 +30,13 @@
 \maketitle
 
 \begin{abstract}
-Let $\Btrunc_n(m, l) = \{A \subseteq [n] : m \le |A| \le l\}$ denote the truncated Boolean lattice for integers $0 \le m \le l \le n - m$, and set $\DeltaOp_n(k) = \binom{n}{k} - \binom{n}{k-1}$ with $\binom{n}{-1} = 0$. Write $g_n(m, l)$ for the minimum $k$ such that $\Btrunc_n(m, l)$ admits a cutset with at most $k$ sets at each level, and $h_n(m, l)$ for the minimum width of a cutset in $\Btrunc_n(m, l)$ (equivalently, the minimum number of maximal chains in a cutset). We prove analytically and unconditionally that for every integer $m \ge 0$, there exists an explicit computable threshold $N_0(m)$ such that for all $n \ge N_0(m)$:
+Let $\Btrunc_n(m, l) = \{A \subseteq [n] : m \le |A| \le l\}$ denote the truncated Boolean lattice for integers $0 \le m \le l \le n - m$, and set $\DeltaOp_n(k) = \binom{n}{k} - \binom{n}{k-1}$ with the convention $\binom{n}{k} = 0$ for non-negative integers $n$ when $k < 0$ or $k > n$. Write $g_n(m, l)$ for the minimum $k$ such that $\Btrunc_n(m, l)$ admits a cutset with at most $k$ sets at each level, and $h_n(m, l)$ for the minimum width of a cutset in $\Btrunc_n(m, l)$ (equivalently, by Dilworth's theorem, the minimum number of chains covering a cutset). We prove analytically and unconditionally that for every integer $m \ge 0$, there exists an explicit computable threshold $N_0(m)$ such that for all $n \ge N_0(m)$:
 (1) $g_n(m, l) = \DeltaOp_n(m)$ for all $2m \le l \le n - m - 1$;
 (2) $g_n(m, n - m) = \DeltaOp_{n-1}(m)$; and
 (3) $h_n(m, l) = g_n(m, l) = \DeltaOp_n(m)$ for all $2m \le l \le n - m - 1$, while $\DeltaOp_{n-1}(m) \le h_n(m, n - m) \le \DeltaOp_n(m)$ for $l = n - m$.
-This completely resolves Conjecture~1 (both parts) of Bajnok and Shahriari (\emph{Combinatorica} 20(1), 2000, pp.~1-14) and the taller range $2m \le l \le n - m - 1$ of Conjectures~1 and~2 (together with the exact formula for $g_n(m, n - m)$) of Bajnok (\emph{Congressus Numerantium} 130, 1998, pp.~77-81).
+This completely resolves Conjecture~11 (both parts) of Bajnok and Shahriari (\emph{Combinatorica} 20(1), 2000, pp.~1-14; arXiv:1512.02973) and the taller range $2m \le l \le n - m - 1$ of Conjectures~1 and~3 (together with the exact formula for $g_n(m, n - m)$) of Bajnok (\emph{Congressus Numerantium} 130, 1998, pp.~77-81; arXiv:1512.02978).
 
-The analytical proof introduces an exact recursive pairing decomposition of $\binom{n}{m-1}$ with doubly exponential run lengths, combines Kruskal-Katona concatenation with a polynomial shift-up residual bound, applies an elementary pure-integer shadow-drop estimate across a finite staircase induction from level $m$ to $2m$, and launches a uniform LYM survival argument for all levels from $2m + 1$ to $n - m - 1$. Part~(2) then follows from Part~(1) via the complement and symmetry propositions of Bajnok and Shahriari (2000). Alongside the analytical proof, we report separate finite verifications: (a) an exact zero-float Python verifier (\texttt{verify\_zero\_float.py}) checking benchmark tables, polynomial identities on finite ranges, and finite phase-transition thresholds for $1 \le m \le 5$ (plus brackets for $6 \le m \le 10$); (b) a 50-digit \texttt{mpmath} high-precision numerical cross-check of the asymptotic ratios in Lemma~\ref{lem:lym} (explicitly not a proof of exactness); and (c) a Pure-\texttt{Init} Lean~4.36.0 formalization of 43 core combinatorial theorems (binomial identities, Kruskal-Katona uniqueness and concatenation, hockey-stick run shadows, the LYM inequality, pairing recursion, offset telescoping, the shift correspondence underlying $R_0 \equiv 0$, and the abstract Part~(2) reduction), checked with zero \texttt{sorry}, zero warnings, \texttt{leanchecker --fresh}, and axioms restricted to subsets of $\{\texttt{propext}, \texttt{Quot.sound}\}$ (a subset of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).
+To establish the minimum-width upper bound $h_n(m, l) \le \DeltaOp_n(m)$ without relying on a defective monotonicity step in the published proof of Theorem~5 of Bajnok (1998) (for which we note an explicit counterexample at $m = 4$), we supply a self-contained replacement construction using a grid decomposition of the product of two unrestricted de Bruijn symmetric chain partitions on $2^{[2m]}$. For the lower bound, we introduce an exact recursive pairing decomposition of $\binom{n}{m-1}$ with doubly exponential run lengths, combine Kruskal-Katona concatenation with a polynomial shift-up residual bound, apply an elementary pure-integer shadow-drop estimate across a finite staircase induction from level $m$ to $2m$, and launch a uniform LYM survival argument for all levels from $2m + 1$ to $n - m - 1$. Part~(2) then follows from Part~(1) via Propositions~7 and~10 of Bajnok and Shahriari (2000). Alongside the self-contained analytical proof, we report separate finite verifications in the public MIT companion repository: (a) an exact zero-float Python verifier (\texttt{scripts/verify\_zero\_float.py}) checking benchmark tables, the replacement upper-bound construction for $1 \le m \le 4$, polynomial identities on finite ranges, the $m = 2$ final-step identity, and finite phase-transition thresholds for $1 \le m \le 5$ (plus endpoint brackets for $6 \le m \le 10$); (b) a 50-digit \texttt{mpmath} high-precision numerical cross-check of the asymptotic ratios in Lemma~\ref{lem:lym} (explicitly not a proof of exactness); and (c) a Pure-\texttt{Init} Lean~4.36.0 formalization of 43 core combinatorial theorems (binomial identities, Kruskal-Katona uniqueness and concatenation, hockey-stick run shadows, the LYM inequality, pairing recursion, offset telescoping, the shift correspondence underlying $R_0 \equiv 0$, and the abstract Part~(2) reduction), built with zero \texttt{sorry}, zero warnings, \texttt{leanchecker --fresh}, and axioms restricted to subsets of $\{\texttt{propext}, \texttt{Quot.sound}\}$.
 \end{abstract}
 
 \section{Introduction and Main Result}
@@ -46,18 +46,17 @@ A \emph{cutset} in a finite graded poset $P$ is a subset $\mathcal{C} \subseteq 
 \item $g_n(m, l)$, the smallest integer $k \ge 0$ for which there exists a cutset in $\Btrunc_n(m, l)$ having at most $k$ elements on each level $i \in \{m, m+1, \dots, l\}$;
 \item $h_n(m, l)$, the minimum width (maximum antichain size, or equivalently minimum size of a chain cover by Dilworth's theorem) of a cutset in $\Btrunc_n(m, l)$.
 \end{itemize}
-Clearly $g_n(m, l) \le h_n(m, l)$, because any cutset of width $w$ contains at most $w$ sets on every level. Define the first backward difference of binomial coefficients by
-\[\DeltaOp_n(k) := \binom{n}{k} - \binom{n}{k-1},\]
-with the standard convention $\binom{n}{k} = 0$ for $k < 0$ or $k > n$.
+Clearly $g_n(m, l) \le h_n(m, l)$, because any cutset of width $w$ contains at most $w$ sets on every level. For any integer $k$ and any indeterminate or number $x$, define the generalized binomial coefficient $\binom{x}{k} = \frac{1}{k!}\prod_{i=0}^{k-1}(x - i)$ for $k \ge 1$, $\binom{x}{0} = 1$, and $\binom{x}{k} = 0$ for $k < 0$; note that for non-negative integers $n \ge 0$, this satisfies $\binom{n}{k} = 0$ whenever $k > n$. Define the first backward difference by
+\[\DeltaOp_n(k) := \binom{n}{k} - \binom{n}{k-1}.\]
 
-In~\cite{BS2000} (Conjecture~1, labeled \texttt{conj} in the source), Bajnok and Shahriari conjectured that for $n \gg m$:
+In~\cite{BS2000} (Conjecture~11), Bajnok and Shahriari conjectured that for $n \gg m$:
 \begin{enumerate}
 \item $g_n(m, l) = \binom{n}{m} - \binom{n}{m-1}$ for every $2m \le l \le n - m - 1$, and
 \item $g_n(m, n - m) = \binom{n-1}{m} - \binom{n-1}{m-1}$.
 \end{enumerate}
-In~\cite{Bajnok1998}, Bajnok proved the upper bound $h_n(m, l) \le \binom{n}{m} - \binom{n}{m-1}$ for all $0 \le 2m \le l \le n - m$ (Theorem~\texttt{main} of~\cite{Bajnok1998}) and conjectured that for $n \gg m$, writing $c = l - m + 1$, one has $h_n(m, l) = \sum_{j \ge 0} \DeltaOp_n(m - jc)$ (Conjecture~\texttt{conject}), as well as $g_n(m, l) = h_n(m, l)$ for $0 \le m \le l \le n - m - 1$ and $g_n(m, n - m) = \binom{n-1}{m} - \binom{n-1}{m-1}$ (Conjecture~\texttt{g=h}). Notice that when $2m \le l \le n - m - 1$, we have $c = l - m + 1 \ge m + 1$, so the conjectured sum $\sum_{j \ge 0} \DeltaOp_n(m - jc)$ reduces to the single term $\DeltaOp_n(m)$.
+In~\cite{Bajnok1998}, Bajnok stated the upper bound $h_n(m, l) \le \binom{n}{m} - \binom{n}{m-1}$ for all $0 \le 2m \le l \le n - m$ (Theorem~5 of~\cite{Bajnok1998}) and conjectured that for $n \gg m$, writing $c = l - m + 1$, one has $h_n(m, l) = \sum_{j \ge 0} \DeltaOp_n(m - jc)$ (Conjecture~1), as well as $g_n(m, l) = h_n(m, l)$ for $0 \le m \le l \le n - m - 1$ and $g_n(m, n - m) = \binom{n-1}{m} - \binom{n-1}{m-1}$ (Conjecture~3). When $2m \le l \le n - m - 1$, we have $c = l - m + 1 \ge m + 1$, so the conjectured sum $\sum_{j \ge 0} \DeltaOp_n(m - jc)$ reduces to the single term $\DeltaOp_n(m)$.
 
-Both papers resolved $m = 0$ (trivial), $m = 1$ (Corollary~\texttt{cor} of~\cite{BS2000} for $n \ge 5$, together with the earlier result $h_n(1, n-1) = n - 1$), and the short-band cases $c \in \{1, 2, 3\}$ (i.e., $l \in \{m, m+1, m+2\}$). The taller regime $2m \le l \le n - m$ for general $m \ge 2$ remained open.
+Prior work resolved $m = 0$ (immediate), $m = 1$ (Corollary~3 of~\cite{BS2000} for $g_n(1, l)$ with $n \ge 5$, together with the earlier result $h_n(1, n - 1) = n - 1$ cited in~\cite[p.~2]{Bajnok1998}), and the short-band cases $c \in \{1, 2, 3\}$ (i.e., $l \in \{m, m+1, m+2\}$, proved in Theorem~4 of~\cite{Bajnok1998} and Section~4 of~\cite{BS2000}). The taller regime $2m \le l \le n - m$ for general $m \ge 2$ remained open.
 
 \begin{theorem}[Main Theorem]\label{thm:main}
 For every integer $m \ge 0$, there exists an explicit computable integer $N_0(m)$ such that for every integer $n \ge N_0(m)$:
@@ -70,38 +69,94 @@ For every integer $m \ge 0$, there exists an explicit computable integer $N_0(m)
 \end{theorem}
 
 \begin{remark}
-We deliberately do \emph{not} claim $h_n(m, n - m) = \DeltaOp_n(m)$, since $g_n(m, n - m) = \DeltaOp_{n-1}(m) < \DeltaOp_n(m)$ does not supply a lower bound of $\DeltaOp_n(m)$ on $h_n(m, n - m)$. Note also that for $2m \le l \le n - m - 1$, the lower bound $g_n(m, l) \ge \DeltaOp_n(m)$ combined with $g_n(m, l) \le h_n(m, l)$ and Bajnok's upper bound $h_n(m, l) \le \DeltaOp_n(m)$~\cite[Theorem~\texttt{main}]{Bajnok1998} immediately forces equality in both~(1) and~(3).
+We deliberately do \emph{not} claim $h_n(m, n - m) = \DeltaOp_n(m)$: for $m \ge 1$ and $n \ge 2m$, we have $\DeltaOp_n(m) - \DeltaOp_{n-1}(m) = \DeltaOp_{n-1}(m - 1) > 0$, so $g_n(m, n - m) = \DeltaOp_{n-1}(m) < \DeltaOp_n(m)$ does not supply a lower bound of $\DeltaOp_n(m)$ on $h_n(m, n - m)$ (for $m = 0$, $\DeltaOp_{n-1}(0) = \DeltaOp_n(0) = 1$). Notice that for $2m \le l \le n - m - 1$, the lower bound $g_n(m, l) \ge \DeltaOp_n(m)$ combined with $g_n(m, l) \le h_n(m, l)$ and our self-contained upper bound $h_n(m, l) \le \DeltaOp_n(m)$ (Proposition~\ref{prop:upper-bound}) immediately forces equality in both~(1) and~(3).
 \end{remark}
 
 \section{Preliminaries from Bajnok and Shahriari (2000)}
 
-Recall that every non-negative integer $x$ has a unique \emph{$r$-binomial (Kruskal-Katona) representation}
+For every integer $r \ge 1$ and every non-negative integer $x$, recall the unique \emph{$r$-binomial (Kruskal-Katona) representation}
 \begin{equation}\label{eq:kkr}
 x = \binom{a_1}{r} + \binom{a_2}{r-1} + \dots + \binom{a_p}{r - p + 1}
 \end{equation}
 with $a_1 > a_2 > \dots > a_p \ge r - p + 1 \ge 1$ (with the empty sum $p = 0$ representing $x = 0$). The \emph{Kruskal-Katona lower shadow operator} is defined by
 \[\partial_r(x) := \binom{a_1}{r-1} + \binom{a_2}{r-2} + \dots + \binom{a_p}{r - p},\]
-with $\partial_r(0) = 0$. Throughout, we extend $\partial_r(x) := 0$ for $x \le 0$.
+with $\partial_r(0) = 0$. Throughout, we also adopt the boundary conventions $\partial_0(0) = 0$ and $\partial_r(x) = 0$ for all $x \le 0$ and $r \ge 0$. Note that $\partial_r$ is weakly increasing on $\mathbb{Z}$ for every fixed $r \ge 1$ (as recalled in~\cite[pp.~5-6]{BS2000}).
 
 We use three results from~\cite{BS2000}:
 \begin{itemize}
-\item \textbf{Theorem~\texttt{quantitative} of~\cite{BS2000}.} For a profile $\mathbf{f} = (f_0, \dots, f_n)$ of non-negative integers with $f_i \le \binom{n}{i}$, define $u_0 = 1$, $u_{i+1} = \partial_{n-i}(u_i - f_i)$ for $0 \le i \le n - 1$, and $v_n = 1$, $v_{i-1} = \partial_i(v_i - f_i)$ for $1 \le i \le n$. Then the following are equivalent:
+\item \textbf{Theorem~6 of~\cite{BS2000}.} For a profile $\mathbf{f} = (f_0, \dots, f_n)$ of non-negative integers with $f_i \le \binom{n}{i}$, define $u_0 = 1$, $u_{i+1} = \partial_{n-i}(u_i - f_i)$ for $0 \le i \le n - 1$, and $v_n = 1$, $v_{i-1} = \partial_i(v_i - f_i)$ for $1 \le i \le n$. Then the following are equivalent:
   (i)~$\mathbf{f}$ is the profile of a cutset in $2^{[n]}$;
   (ii)~$u_i + v_i - f_i \le \binom{n}{i}$ for some $0 \le i \le n$;
   (iii)~$u_i + v_i - f_i \le \binom{n}{i}$ for every $0 \le i \le n$.
-\item \textbf{Proposition~\texttt{complement} of~\cite{BS2000}.} For $m \le l < n/2$, we have $g_n(m, n - m) \le g_{n-1}(m, l)$.
-\item \textbf{Proposition~\texttt{symm} of~\cite{BS2000}.} For $n/2 - 1 < l \le n - m - 2$, we have $g_n(m, n - m) \ge g_{n-1}(m, l)$.
+\item \textbf{Proposition~7 of~\cite{BS2000}.} For $m \le l < n/2$, we have $g_n(m, n - m) \le g_{n-1}(m, l)$.
+\item \textbf{Proposition~10 of~\cite{BS2000}.} For $n/2 - 1 < l \le n - m - 2$, we have $g_n(m, n - m) \ge g_{n-1}(m, l)$.
 \end{itemize}
 
-For a constant profile $f_i = k$ on $[m, l]$ and $f_i = 0$ elsewhere, we have $u_m = \binom{n}{m}$ and $v_l = \binom{n}{l}$. Evaluating Theorem~\texttt{quantitative} at $i = l$ shows that $\mathbf{f}$ is the profile of a cutset in $2^{[n]}$ if and only if $u_l \le k$. Note that if $u_i \le k$ for some $m \le i \le l - 1$, then $u_j = 0$ for all $i < j \le l$, so $u_l = 0 \le k$. Therefore, to prove $g_n(m, l) \ge k + 1$, it suffices to show that $u_i(k) > k$ for every $m \le i \le l$.
+Observe two elementary equivalences linking our definition of $g_n(m, l)$ to Theorem~6 of~\cite{BS2000}. First, by restriction and extension of maximal chains, cutsets of $\Btrunc_n(m, l)$ coincide with cutsets of $2^{[n]}$ supported on the levels $\{m, \dots, l\}$. Second, for $0 \le m \le l \le n - m$ and $k \le \binom{n}{m}$, unimodality and symmetry give $\binom{n}{i} \ge \binom{n}{m} \ge k$ for all $m \le i \le l$, so any cutset with at most $k$ elements per level can be enlarged to one with \emph{exactly} $k$ elements on every level $i \in \{m, \dots, l\}$; thus the ``at most $k$'' definition here agrees with the ``exactly $k$'' definition in~\cite{BS2000}.
+
+For the constant profile $f_i = k$ on $[m, l]$ and $f_i = 0$ elsewhere, we have $u_m = \binom{n}{m}$ and $v_l = \binom{n}{l}$. Evaluating Theorem~6 at $i = l$ shows that $\mathbf{f}$ is the profile of a cutset in $2^{[n]}$ if and only if $u_l \le k$. Note that if $u_i \le k$ for some $m \le i \le l - 1$, then $u_j = 0$ for all $i < j \le l$, so $u_l = 0 \le k$. Therefore, to prove $g_n(m, l) \ge k + 1$, it suffices to show that $u_i(k) > k$ for every $m \le i \le l$.
+
+\section{Self-Contained Proof of the Minimum-Width Upper Bound}
+
+In~\cite[Theorem~5]{Bajnok1998}, Bajnok states $h_n(m, l) \le \DeltaOp_n(m)$ for $0 \le 2m \le l \le n - m$. However, the published proof modifies the de Bruijn symmetric chain recursion on $2^{[2m]}$ by stopping chain extension at size $m + 1$ and asserts monotonicity of chain positions under inclusion ($A_i \subset B_j \implies i \le j$). That assertion fails at $m = 4$ (where the truncated recursion produces $A : 25 \subset 235 \subset 2356 \subset 23567 \subset 235678$ and $B : 5678 \subset 15678 \subset 125678 \subset 1235678 \subset 12345678$, with $235678 \subset 1235678$ at positions $5 > 4$), and the resulting lifted family misses maximal chains in $\Btrunc_n(4, 8)$ for $n \ge 12$, such as $3567 \subset 35678 \subset 235678 \subset 2356789 \subset 12356789$. We therefore give a complete, self-contained proof of the upper bound.
+
+\begin{proposition}[Minimum-Width Upper Bound]\label{prop:upper-bound}
+For all integers $n, m, l$ satisfying $0 \le 2m \le l \le n - m$,
+\[h_n(m, l) \le \DeltaOp_n(m) = \binom{n}{m} - \binom{n}{m-1}.\]
+\end{proposition}
+
+\begin{proof}
+Since any cutset of $\Btrunc_n(m, 2m)$ is also a cutset of $\Btrunc_n(m, l)$ with the same width for $l \ge 2m$, it suffices to treat $l = 2m$. For $m = 0$, $\{\varnothing\}$ is a cutset of width $1 = \DeltaOp_n(0)$. Assume now $m \ge 1$.
+
+Partition $[2m]$ into two disjoint $m$-element sets $U$ and $V$. Apply the standard, unrestricted de Bruijn symmetric chain decomposition separately to $2^U$ and $2^V$. For each element $X$ in one of these decompositions, let $u(X) \ge 0$ be its zero-based position in its chain and let $v(X) \ge 0$ be its distance from the upper endpoint of its chain (so the chain has edge-length $p = u(X) + v(X)$). Adjoining a new coordinate $e$ splits each old chain $C_0 \subset \dots \subset C_p$ into $C_0 \subset \dots \subset C_p \subset C_p \cup \{e\}$ and (if $p \ge 1$) $C_0 \cup \{e\} \subset \dots \subset C_{p-1} \cup \{e\}$, which updates $(u, v)$ by
+\[(u', v') = \begin{cases} (u, v + 1), & e \notin X, \\ (u + \mathbf{1}_{v = 0},\; \max(v - 1, 0)), & e \in X. \end{cases}\]
+By induction on the number of coordinates (checking the three cases $e \notin X, Y$; $e \in X, Y$; and $e \notin X, e \in Y$), these parameters satisfy
+\begin{equation}\label{eq:uv-mono}
+X \subseteq Y \implies u(X) \le u(Y) \quad \text{and} \quad v(X) \ge v(Y).
+\end{equation}
+
+For every pair of symmetric chains $(\mathcal{C}_U, \mathcal{C}_V)$ in $2^U \times 2^V$ of edge-lengths $p, q \in \{0, \dots, m\}$, identify $\mathcal{C}_U \times \mathcal{C}_V$ with the grid $\{(u, w) : 0 \le u \le p,\; 0 \le w \le q\}$, writing $v = p - u$ and rank $t = u + w$. Since $\mathcal{C}_U$ and $\mathcal{C}_V$ are symmetric in $2^U$ and $2^V$, the set corresponding to $(u, w)$ has cardinality
+\[\frac{m - p}{2} + u + \frac{m - q}{2} + w = m - \frac{p + q}{2} + t.\]
+Note that $p \equiv q \equiv m \pmod 2$, so $(p + q)/2 \in \mathbb{Z}$, and global middle level $m$ corresponds precisely to the grid diagonal $t = (p + q)/2$. Define the position function
+\[F(u, w) := u + \min\bigl(\max(t - p, 0),\; m - p\bigr).\]
+Since $t - p = w - v$ and $u + m - p = m - v$, we have the equivalent form
+\[F(u, w) = \min\bigl(m - v,\; u + \max(0, w - v)\bigr).\]
+For any $S \subseteq S'$ in $2^{[2m]}$, applying~\eqref{eq:uv-mono} to both $S \cap U \subseteq S' \cap U$ and $S \cap V \subseteq S' \cap V$ shows that $u$ and $w$ are non-decreasing while $v$ is non-increasing, so $F(S) \le F(S')$. Clearly also $0 \le F(S) \le m - v \le m$.
+
+Partition each grid into chains via the predecessor rule
+\[P(u, w) := \begin{cases} (u - 1, w), & \text{if } (t \le p \text{ or } t > m) \text{ and } u > 0, \\ (u, w - 1), & \text{if } p < t \le m. \end{cases}\]
+If $p < t \le m$, then $w = t - u > p - p = 0$, so $(u, w - 1)$ lies in the grid; if $t > m$, then since $w \le q \le m$, we have $u = t - w > 0$, so $(u - 1, w)$ lies in the grid. Thus $P$ is well-defined, and the vertices with no predecessor are precisely $(0, w)$ for $0 \le w \le \min(p, q)$. All outgoing edges from a fixed rank $t'$ to rank $t' + 1$ share the same direction (horizontal if $t' + 1 \le p$ or $t' + 1 > m$, vertical if $p < t' + 1 \le m$), so no two vertices share a predecessor. Therefore the components form a partition of the grid into $\min(p, q) + 1$ saturated chains (each edge increases cardinality by $1$).
+
+At every starting vertex $(0, w)$ with $w \le \min(p, q) \le p$, we have $F(0, w) = 0$. Checking the three edge cases directly shows that $F$ increases by exactly $1$ along every edge:
+\begin{itemize}
+\item if $(u - 1, w) \to (u, w)$ with $t \le p$, then $\max(t - 1 - p, 0) = \max(t - p, 0) = 0$ and $u$ increases by $1$;
+\item if $(u - 1, w) \to (u, w)$ with $t > m$, then $t - 1 \ge m \ge p$, so the minimum equals $m - p$ at both endpoints and $u$ increases by $1$;
+\item if $(u, w - 1) \to (u, w)$ with $p < t \le m$, then $u$ is fixed and $0 \le t - 1 - p < t - p \le m - p$, so the minimum increases by $1$.
+\end{itemize}
+Hence $F(S)$ is the exact zero-based position of $S$ within its chain of $2^{[2m]}$, and because $0 \le F \le m$, every chain has at most $m + 1$ vertices (edge-length at most $m$).
+
+Every chain starts at rank $t = w \le \min(p, q) \le (p + q)/2$. Consider any terminal vertex $(u, w)$ (no successor at rank $t + 1$): if $t + 1 \le p$ or $t + 1 > m$, then $u = p$ (which rules out $t + 1 \le p$), so $t \ge m \ge (p + q)/2$; if $p < t + 1 \le m$, then $w = q$ and $t = u + q \ge p$, whence $2t \ge p + q$ and again $t \ge (p + q)/2$. Thus every chain intersects the diagonal $t = (p + q)/2$, i.e., global level $m$ of $2^{[2m]}$. (For completeness, the diagonal $t = (p + q)/2$ contains $\max(0, (p - q)/2) \le u \le \min(p, (p + q)/2)$, which has exactly $\min(p, q) + 1$ vertices, matching the number of chains.)
+
+Taking the union over all pairs $(\mathcal{C}_U, \mathcal{C}_V)$ partitions $2^{[2m]}$ into chains, each of edge-length at most $m$, each meeting level $m$ and starting at some level $j \le m$. Because no chain skips a level, the number of chains passing through level $i$ is $\binom{2m}{i}$ for every $0 \le i \le m$, and therefore the number of chains starting at level $j$ ($0 \le j \le m$) is exactly $\binom{2m}{j} - \binom{2m}{j-1}$.
+
+Now construct a family of lifted chains in $\Btrunc_n(m, 2m)$: for each color chain $C_j \subset C_{j+1} \subset \dots \subset C_k$ of $2^{[2m]}$ (with $|C_i| = i$, $0 \le j \le m \le k$, and $k - j \le m$) and every subset $Z \subseteq [n] \setminus [2m]$ with $|Z| = m - j$, include the lifted chain
+\[C_j \cup Z \subset C_{j+1} \cup Z \subset \dots \subset C_k \cup Z.\]
+Its minimum element has size $j + (m - j) = m$ and its maximum element has size $m + (k - j) \le 2m$, so its union $\mathcal{C}$ lies inside $\Btrunc_n(m, 2m)$. By Vandermonde's identity, the total number of lifted chains is
+\[\sum_{j=0}^m \left(\binom{2m}{j} - \binom{2m}{j-1}\right)\binom{n - 2m}{m - j} = \sum_{j=0}^m \binom{2m}{j}\binom{n - 2m}{m - j} - \sum_{j'=0}^{m-1} \binom{2m}{j'}\binom{n - 2m}{m - 1 - j'} = \binom{n}{m} - \binom{n}{m - 1} = \DeltaOp_n(m).\]
+Finally, let $D_m \subset D_{m+1} \subset \dots \subset D_{2m}$ be any maximal chain in $\Btrunc_n(m, 2m)$, and define $g(t) := F(D_{m+t} \cap [2m]) - t$ for $0 \le t \le m$. Then $g(0) = F(D_m \cap [2m]) \ge 0$ and $g(m) = F(D_{2m} \cap [2m]) - m \le 0$. Because $D_{m+t} \cap [2m] \subseteq D_{m+t+1} \cap [2m]$ and $F$ is monotone under inclusion, we have $g(t + 1) - g(t) \ge -1$ for every $0 \le t < m$. Since $g$ is integer-valued, there exists $t^* \in \{0, \dots, m\}$ with $g(t^*) = 0$, i.e., $F(C) = t^*$ where $C := D_{m+t^*} \cap [2m]$. Letting $C_j \subset \dots \subset C_k$ be the color chain containing $C$ and setting $Z := D_{m+t^*} \setminus [2m]$, we have $|C| = j + F(C) = j + t^*$ and hence $|Z| = |D_{m+t^*}| - |C| = m - j$. Thus $D_{m+t^*} = C \cup Z \in \mathcal{C}$. Therefore $\mathcal{C}$ is a cutset in $\Btrunc_n(m, 2m)$ covered by $\DeltaOp_n(m)$ chains, proving $h_n(m, 2m) \le \DeltaOp_n(m)$.
+\end{proof}
 
 \section{Analytical Proof of Theorem~\ref{thm:main}}
 
-The cases $m = 0$ and $m = 1$ are already established: for $m = 0$, every level has size $1$, so $g_n(0, l) = h_n(0, l) = 1 = \DeltaOp_n(0)$ for all $n \ge 1$; for $m = 1$, Corollary~\texttt{cor} of~\cite{BS2000} gives $g_n(1, l) = n - 1 = \DeltaOp_n(1)$ for $2 \le l \le n - 2$ and $g_n(1, n - 1) = n - 2 = \DeltaOp_{n-1}(1)$ for all $n \ge 5$, so we may take $N_0(1) = 5$.
+The cases $m = 0$ and $m = 1$ are immediate or already established:
+\begin{itemize}
+\item For $m = 0$, every maximal chain of $\Btrunc_n(0, l)$ contains $\varnothing$, so $\{\varnothing\}$ is a cutset of width $1$. Thus $g_n(0, l) = h_n(0, l) = 1 = \DeltaOp_n(0) = \DeltaOp_{n-1}(0)$ for all $n \ge 1$, and we take $N_0(0) = 1$.
+\item For $m = 1$, Corollary~3 of~\cite{BS2000} gives $g_n(1, l) = n - 1 = \DeltaOp_n(1)$ for $2 \le l \le n - 2$ and $g_n(1, n - 1) = n - 2 = \DeltaOp_{n-1}(1)$ for all $n \ge 5$. Together with Proposition~\ref{prop:upper-bound} (giving $h_n(1, l) \le n - 1$ for $2 \le l \le n - 1$), this establishes all three parts for $m = 1$ with $N_0(1) = 5$.
+\end{itemize}
 
 Assume now that $m \ge 2$. Set
 \[k := \DeltaOp_n(m) - 1 = \binom{n}{m} - \binom{n}{m-1} - 1, \qquad y_s := u_{m+s}(k) - k \quad (0 \le s \le n - 2m - 1).\]
-Our proof of Part~(1) establishes $y_s > 0$ for all $0 \le s \le n - 2m - 1$ whenever $n \ge N_0'(m)$, in six lemmas. Note that for $0 \le s \le m - 1$, we track $y_s$ via a canonical binomial decomposition (Lemmas~\ref{lem:pairing} to~\ref{lem:staircase}); at $s = m$ we achieve $y_m \ge \frac{1}{2}\binom{n}{m}$; and for $m \le s \le n - 2m - 1$, Lemma~\ref{lem:lym} keeps $y_s > 0$ uniformly whenever $n \ge 100m^2$.
+Our proof of Part~(1) establishes $y_s > 0$ for all $0 \le s \le n - 2m - 1$ whenever $n \ge N_1(m)$ (where $N_1(m) \ge 100m^2$ is the explicit threshold constructed in Lemma~\ref{lem:staircase}). For $0 \le s \le m - 1$, we track $y_s$ via a canonical binomial decomposition (Lemmas~\ref{lem:pairing} to~\ref{lem:staircase}); at $s = m$ we achieve $y_m \ge \frac{1}{2}\binom{n}{m}$; and for $m \le s \le n - 2m - 1$, Lemma~\ref{lem:lym} keeps $y_s > 0$ uniformly whenever $n \ge 100m^2$.
 
 \subsection{Exact Pairing Decomposition and KKR Building Blocks}
 
@@ -116,8 +171,9 @@ Notice that $M_j^{(s)}, D_{s,j}, T_{s,j}$ do not depend on $m$ or $n$. For any $
 Then:
 \begin{enumerate}
 \item For every $j \ge 0$, every $u \in M_j^{(s)}$ satisfies $0 \le u \le D_{s,j} - 1$.
-\item For every $j \ge 0$, we have $T_{s,j} \ge 1$ and the doubly exponential lower bound
-\[T_{s,j+1} \ge \sum_{q=0}^{T_{s,j}-1} (q + 1) = \binom{T_{s,j} + 1}{2}.\]
+\item For every $j \ge 0$, we have $T_{s,j} \ge 1$ and
+\[T_{s,j+1} \ge \sum_{q=0}^{T_{s,j}-1} (q + 1) = \binom{T_{s,j} + 1}{2};\]
+moreover $T_{s,3} \ge 6$ for all $s \ge 0$, yielding the doubly exponential lower bound $T_{s,3+t} \ge 2 \cdot 3^{2^t}$ for all $t \ge 0$.
 \item For every $m \ge 1$, the exact polynomial identity
 \[\binom{n}{m-1} = \sum_{j=0}^{m-1} B_{s,j}(n, m)\]
 holds in $\mathbb{Q}[n]$ (with zero remainder).
@@ -127,43 +183,43 @@ holds in $\mathbb{Q}[n]$ (with zero remainder).
 \end{lemma}
 
 \begin{proof}
-(1) Base case $j = 0$: $M_0^{(s)} = \{0\}$ and $D_{s,0} = s + 1 \ge 1$. For the inductive step, every $v \in M_{j+1}^{(s)}$ satisfies $v \le D_{s,j} + q \le D_{s,j} + T_{s,j} - 1 < D_{s,j} + T_{s,j} + 1 = D_{s,j+1}$.
+(1) Base case $j = 0$: $M_0^{(s)} = \{0\}$ and $D_{s,0} = s + 1 \ge 1$. For the inductive step, every $v \in M_{j+1}^{(s)}$ satisfies $1 \le v \le D_{s,j} + q \le D_{s,j} + T_{s,j} - 1 = D_{s,j+1} - 2 < D_{s,j+1}$.
 
-(2) By (1), $u_q \le D_{s,j} - 1$, so the interval $\{u_q + 1, \dots, D_{s,j} + q\}$ has length $D_{s,j} + q - u_q \ge q + 1$. Summing over $0 \le q \le T_{s,j} - 1$ yields $T_{s,j+1} \ge \binom{T_{s,j}+1}{2}$, and $T_{s,0} = 1$ gives $T_{s,j} \ge 1$ for all $j \ge 0$ by induction.
+(2) By (1), $u_q \le D_{s,j} - 1$, so the interval $\{u_q + 1, \dots, D_{s,j} + q\}$ has length $D_{s,j} + q - u_q \ge q + 1$. Summing over $0 \le q \le T_{s,j} - 1$ yields $T_{s,j+1} \ge \binom{T_{s,j}+1}{2}$, and $T_{s,0} = 1$ gives $T_{s,j} \ge 1$ for all $j \ge 0$ by induction. Direct evaluation gives $T_{s,0} = 1$, $T_{s,1} = s + 1$, and $M_1^{(s)} = \{1, \dots, s + 1\}$ with $D_{s,1} = s + 3$. At step $j = 1$, each $u_q = q + 1$ ($0 \le q \le s$) generates $\{q + 2, \dots, s + 3 + q\}$ of length $s + 2$, so $T_{s,2} = (s + 1)(s + 2)$. For $s = 0$, $M_2^{(0)} = \{2, 3\}$ and $D_{0,2} = 5$, generating $\{3, 4, 5\}$ and $\{4, 5, 6\}$, so $T_{0,3} = 6$. For $s \ge 1$, $T_{s,2} = (s + 1)(s + 2) \ge 6$, so $T_{s,3} \ge \binom{7}{2} = 21 > 6$. Thus $T_{s,3} \ge 6$ for every $s \ge 0$. Since $T_{s,j+1}/2 \ge T_{s,j}(T_{s,j}+1)/4 \ge (T_{s,j}/2)^2$, induction on $t \ge 0$ gives $T_{s,3+t}/2 \ge 3^{2^t}$, i.e., $T_{s,3+t} \ge 2 \cdot 3^{2^t}$.
 
 (3) For any integers $n \ge D_{s,j} + T_{s,j} - 1$ and $r \ge 0$, the hockey-stick identity gives
 \[\binom{n - u_q}{r + 1} - \binom{n - D_{s,j} - q}{r + 1} = \sum_{v = u_q + 1}^{D_{s,j} + q} \binom{n - v}{r}.\]
 Summing over $0 \le q \le T_{s,j} - 1$ yields the step conservation identity
 \[\sum_{u \in M_j^{(s)}} \binom{n - u}{r + 1} = B_{s,j}(n, m) + \sum_{v \in M_{j+1}^{(s)}} \binom{n - v}{r}\]
-with $r = m - 2 - j$. Applying this for $j = 0, 1, \dots, m - 2$ reduces $\binom{n}{m-1}$ to $\sum_{j=0}^{m-2} B_{s,j}(n, m) + \sum_{u \in M_{m-1}^{(s)}} \binom{n - u}{0}$. Since $\binom{n - u}{0} = 1 = \binom{n - D_{s,m-1} - q}{0}$, the final sum equals $T_{s,m-1} = B_{s,m-1}(n, m)$. As the identity holds for all sufficiently large integers $n$, it holds in $\mathbb{Q}[n]$. The telescoping identity for $B_{s,j}$ follows from $\binom{n - D + 1 - q}{r+1} - \binom{n - D - q}{r+1} = \binom{n - D - q}{r}$.
+with $r = m - 2 - j$. Applying this for $j = 0, 1, \dots, m - 2$ (empty range when $m = 1$) reduces $\binom{n}{m-1}$ to $\sum_{j=0}^{m-2} B_{s,j}(n, m) + \sum_{u \in M_{m-1}^{(s)}} \binom{n - u}{0}$. Since $\binom{n - u}{0} = 1 = \binom{n - D_{s,m-1} - q}{0}$, the final sum equals $T_{s,m-1} = B_{s,m-1}(n, m)$. As the identity holds for all sufficiently large integers $n$, it holds in $\mathbb{Q}[n]$. The telescoping identity for $B_{s,j}$ follows from $\binom{n - D + 1 - q}{r+1} - \binom{n - D - q}{r+1} = \binom{n - D - q}{r}$.
 
-(4) At $j = 0$, $M_0^{(0)} = \{0\}$ and $D_{0,0} = 1$, so $M_1^{(0)} = \{1\} = \{u + 1 : u \in M_0^{(1)}\}$ and $D_{0,1} = 3 = D_{1,0} + 1$. Shifting every offset and $D$ by $+1$ preserves interval lengths and commutes with the recurrence, yielding (4) by induction on $j$.
+(4) At $j = 0$, $M_0^{(0)} = \{0\}$ and $D_{0,0} = 1$, so $M_1^{(0)} = \{1\} = \{u + 1 : u \in M_0^{(1)}\}$ and $D_{0,1} = 3 = D_{1,0} + 1$. Shifting every offset and $D$ by $+1$ preserves ordering, multiplicities, and interval lengths, yielding (4) by induction on $j$.
 
 (5) Immediate by telescoping $D_{s,i+1} - D_{s,i} = T_{s,i} + 1$ from $i = 0$ to $j - 1$.
 \end{proof}
 
 \begin{lemma}[KKR Concatenation, Hockey-Stick Runs, and Offset Telescoping]\label{lem:kkr}
 \begin{enumerate}
-\item \emph{(Concatenation.)} Suppose $x$ has a valid $r$-binomial representation of length $p$ ending at upper parameter $a_p$, and $0 \le \delta < \binom{a_p}{r - p}$ (for $r > p$; if $p = r$, only $\delta = 0$ occurs). Then $x + \delta$ has an $r$-binomial representation formed by concatenating that of $x$ with the $(r - p)$-binomial representation of $\delta$, and hence $\partial_r(x + \delta) = \partial_r(x) + \partial_{r - p}(\delta)$.
+\item \emph{(Concatenation.)} Let $r \ge 1$ and $1 \le p \le r$. Suppose $x$ has a valid $r$-binomial representation of length $p$ ending at upper parameter $a_p$, and suppose either (a) $p < r$ and $0 \le \delta < \binom{a_p}{r - p}$, or (b) $p = r$ and $\delta = 0$. Then $x + \delta$ has a valid $r$-binomial representation formed by concatenating that of $x$ with the $(r - p)$-binomial representation of $\delta$ (empty when $\delta = 0$), and hence $\partial_r(x + \delta) = \partial_r(x) + \partial_{r - p}(\delta)$.
 \item \emph{(Hockey-stick run.)} For integers $b > L \ge s \ge 1$, the sum
 \[\binom{b}{s} - \binom{L}{s} = \sum_{q=0}^{b - L - 1} \binom{b - 1 - q}{s - 1} = \sum_{q=0}^{b - L - 1} \binom{b - 1 - q}{b - s - q}\]
 is the unique $(b - s)$-binomial representation of $\binom{b}{s} - \binom{L}{s}$, and its exact lower shadow is
 \[\partial_{b - s}\!\left(\binom{b}{s} - \binom{L}{s}\right) = \binom{b}{s + 1} - \binom{L}{s + 1}.\]
 \item \emph{(Truncated pairing sum and offset identity.)} For integers $m \ge 2$ and $0 \le s \le m - 1$, define
 \[S_s(n, m) := \sum_{j=0}^{m - 1 - s} B_{s,j}(n, m), \qquad p_s := \sum_{j=0}^{m - 1 - s} T_{s,j}, \qquad b_s^{\mathrm{off}} := m + p_s, \qquad b_s := n - b_s^{\mathrm{off}}.\]
-For every integer $n \ge m + s + p_s + 1$, writing each term $\binom{n - D_{s,j} - q}{m - 1 - j}$ in complement form $\binom{n - D_{s,j} - q}{r_t}$ with $r_t = n - m - s - t$ ($0 \le t < p_s$) produces the unique $(n - m - s)$-binomial representation of $S_s(n, m)$ of length $p_s$. Its final upper parameter is $a_{p_s - 1} = n - (m + p_s - 1) = b_s + 1$, its remaining lower parameter is $r'_s := n - m - s - p_s = b_s - s$ identically, and its exact lower shadow is
+For every integer $n \ge m + s + p_s + 1$, writing each term $\binom{n - D_{s,j} - q}{m - 1 - j}$ in complement form $\binom{n - D_{s,j} - q}{r_t}$ with $r_t = n - m - s - t$ ($0 \le t < p_s$) produces the unique $(n - m - s)$-binomial representation of $S_s(n, m)$ of length $p_s \ge 1$. Its final upper parameter is $a_{p_s - 1} = n - (m + p_s - 1) = b_s + 1$, its remaining lower parameter is $r'_s := n - m - s - p_s = b_s - s$ identically, and its exact lower shadow is
 \[\partial_{n - m - s}(S_s(n, m)) = \partial^{\mathrm{poly}}(S_s(n, m)) := \sum_{j=0}^{m - 1 - s} \sum_{q=0}^{T_{s,j}-1} \binom{n - D_{s,j} - q}{m - j}.\]
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(1) The head upper parameter of the $(r - p)$-binomial representation of $\delta$ is strictly less than $a_p$ because $\delta < \binom{a_p}{r - p}$, and its first lower parameter is $r - p$. Thus concatenating the two lists preserves strict decrease of upper parameters and consecutive decrease of lower parameters, giving a valid (hence unique) $r$-binomial representation of $x + \delta$. The shadow formula follows by additivity. (Formalized in Lean as \texttt{kkr\_concat}, \texttt{evalKKR\_append}, \texttt{shadowKKR\_append}, and \texttt{kkr\_unique}.)
+(1) If $\delta = 0$, the suffix is empty and the identity holds trivially (using $\partial_0(0) = 0$ when $p = r$). If $p < r$ and $\delta > 0$, then the $(r - p)$-binomial representation of $\delta$ is non-empty, its first lower parameter is $r - p$, and its head upper parameter is strictly less than $a_p$ because $\delta < \binom{a_p}{r - p}$. Thus concatenating the two lists preserves strict decrease of upper parameters and consecutive decrease of lower parameters, giving the unique $r$-binomial representation of $x + \delta$. The shadow formula follows by additivity. (Formalized in Lean as \texttt{kkr\_concat}, \texttt{evalKKR\_append}, \texttt{shadowKKR\_append}, and \texttt{kkr\_unique}.)
 
-(2) Since $b > L \ge s \ge 1$, the length $\mathrm{len} = b - L$ satisfies $1 \le \mathrm{len} \le b - s$. The upper parameters $b - 1 - q$ strictly decrease, the lower parameters $b - s - q$ decrease by $1$ starting at $b - s$, and $(b - 1 - q) - (b - s - q) = s - 1 \ge 0$. By symmetry $\binom{b - 1 - q}{b - s - q} = \binom{b - 1 - q}{s - 1}$, and the hockey-stick identity evaluates both the sum and its shadow. (Formalized in Lean as \texttt{runKKR\_valid}, \texttt{runKKR\_eval}, and \texttt{runKKR\_shadow}.)
+(2) Since $b > L \ge s \ge 1$, the length $\mathrm{len} = b - L$ satisfies $1 \le \mathrm{len} \le b - s$. The upper parameters $b - 1 - q$ strictly decrease, the lower parameters $b - s - q$ decrease by $1$ starting at $b - s$ and ending at $L - s + 1 \ge 1$, and $(b - 1 - q) - (b - s - q) = s - 1 \ge 0$. By symmetry $\binom{b - 1 - q}{b - s - q} = \binom{b - 1 - q}{s - 1}$, and the hockey-stick identity evaluates both the sum and its shadow. (Formalized in Lean as \texttt{runKKR\_valid}, \texttt{runKKR\_eval}, and \texttt{runKKR\_shadow}.)
 
 (3) Index all $p_s$ terms of $S_s(n, m)$ consecutively by $t = 0, \dots, p_s - 1$, where term $t$ lies in run $j$ at position $q \in \{0, \dots, T_{s,j} - 1\}$. Set $a_t = n - D_{s,j} - q$ and $r_t = n - m - s - t$. Since $D_{s,j+1} = D_{s,j} + T_{s,j} + 1 > D_{s,j} + T_{s,j} - 1$, the upper parameters $a_t$ strictly decrease. Moreover, $a_0 - r_0 = (n - (s + 1)) - (n - m - s) = m - 1$. Advancing within a run increments both $D_{s,j} + q$ and $t$ by $1$, leaving $a_t - r_t$ unchanged; advancing from run $j$ to run $j + 1$ increases $D_{s,j} + q$ by $2$ and $t$ by $1$, decreasing $a_t - r_t$ by $1$. Hence $a_t - r_t = m - 1 - j \ge s \ge 0$ for every term. Because $n \ge m + s + p_s + 1$, every $r_t \ge 2 \ge 1$. Symmetry yields $\binom{a_t}{r_t} = \binom{a_t}{m - 1 - j}$ and $\binom{a_t}{r_t - 1} = \binom{a_t}{m - j}$. Finally, by Lemma~\ref{lem:pairing}(5) at $j = m - 1 - s$,
 \[D_{s, m - 1 - s} + T_{s, m - 1 - s} - 1 = (s + 1) + (m - 1 - s) + \sum_{i=0}^{m - 1 - s} T_{s,i} - 1 = m + p_s - 1,\]
-so $a_{p_s - 1} = n - m - p_s + 1 = b_s + 1$ and $r'_s = (n - m - s) - p_s = b_s - s$. (Offset telescoping formalized in Lean as \texttt{iterPair\_D\_telescope} and \texttt{offset\_identity}.)
+so $a_{p_s - 1} = n - m - p_s + 1 = b_s + 1$ and $r'_s = (n - m - s) - p_s = b_s - s$. Note also that $p_s \ge T_{s,0} = 1$. (Offset telescoping formalized in Lean as \texttt{iterPair\_D\_telescope} and \texttt{offset\_identity}.)
 \end{proof}
 
 \subsection{Polynomial Residual Bound and Pure-Integer Shadow Drop}
@@ -171,17 +227,17 @@ so $a_{p_s - 1} = n - m - p_s + 1 = b_s + 1$ and $r'_s = (n - m - s) - p_s = b_s
 \begin{lemma}[Residual Degree Bound and $R_0 \equiv 0$]\label{lem:residual}
 For integers $m \ge 2$ and $0 \le s \le m - 2$, define the polynomial residual in $\mathbb{Q}[n]$ by
 \[R_s(n, m) := \partial^{\mathrm{poly}}(S_s(n, m)) - \DeltaOp_n(m) - S_{s+1}(n, m).\]
-Then $\deg_n R_s(n, m) \le s$ (with the convention $\deg 0 = -\infty$), and in fact $R_0(n, m) \equiv 0$ identically for every $m \ge 2$.
+Then $\deg_n R_s(n, m) \le s$ (with the convention $\deg 0 = -\infty$), $R_s(n, m)$ has \emph{integer} coefficients in the binomial basis $\{\binom{n}{i}\}_{i=0}^s$, and $R_0(n, m) \equiv 0$ identically for every $m \ge 2$.
 \end{lemma}
 
 \begin{proof}
-Consider the $\mathbb{Q}$-linear shift-up operator $\mathcal{S} : \mathbb{Q}[n] \to \mathbb{Q}[n]$ defined on the binomial basis $\{\binom{n}{k}\}_{k \ge 0}$ by $\mathcal{S}(\binom{n}{k}) = \binom{n}{k+1}$. For any integers $a \ge 1$ and $k \ge 0$, Vandermonde's identity gives $\binom{n - a}{k} = \sum_{i=0}^k \binom{-a}{k - i}\binom{n}{i}$, hence
+Consider the $\mathbb{Q}$-linear shift-up operator $\mathcal{S} : \mathbb{Q}[n] \to \mathbb{Q}[n]$ defined on the binomial basis $\{\binom{n}{k}\}_{k \ge 0}$ by $\mathcal{S}(\binom{n}{k}) = \binom{n}{k+1}$. For any integers $a \ge 1$ and $k \ge 0$, generalized Vandermonde's identity gives $\binom{n - a}{k} = \sum_{i=0}^k \binom{-a}{k - i}\binom{n}{i}$ (with integer coefficients $\binom{-a}{j} = (-1)^j\binom{a + j - 1}{j} \in \mathbb{Z}$), hence
 \[\mathcal{S}\!\left(\binom{n - a}{k}\right) = \sum_{i=0}^k \binom{-a}{k - i}\binom{n}{i + 1} = \sum_{j=1}^{k+1} \binom{-a}{k + 1 - j}\binom{n}{j} = \binom{n - a}{k + 1} - \binom{-a}{k + 1}.\]
-Since $\binom{-a}{k+1} = (-1)^{k+1}\binom{a + k}{k + 1}$ is a constant independent of $n$, writing $E_s(n, m) := \sum_{j=m-s}^{m-1} B_{s,j}(n, m)$ so that $S_s(n, m) = \binom{n}{m-1} - E_s(n, m)$ (by Lemma~\ref{lem:pairing}(3)), linearity yields
+Since $\binom{-a}{k+1} = (-1)^{k+1}\binom{a + k}{k + 1} \in \mathbb{Z}$ is independent of $n$, writing $E_s(n, m) := \sum_{j=m-s}^{m-1} B_{s,j}(n, m)$ so that $S_s(n, m) = \binom{n}{m-1} - E_s(n, m)$ (by Lemma~\ref{lem:pairing}(3)), linearity yields
 \[\partial^{\mathrm{poly}}(S_s(n, m)) = \mathcal{S}(S_s(n, m)) + C_{s,m} = \binom{n}{m} - \mathcal{S}(E_s(n, m)) + C_{s,m},\]
 where $C_{s,m} = \sum_{j=0}^{m-1-s} \sum_{q=0}^{T_{s,j}-1} (-1)^{m-j} \binom{D_{s,j} + q + m - 1 - j}{m - j} \in \mathbb{Z}$ is independent of $n$. Subtracting $\DeltaOp_n(m) = \binom{n}{m} - \binom{n}{m-1}$ and $S_{s+1}(n, m) = \binom{n}{m-1} - E_{s+1}(n, m)$ gives
 \[R_s(n, m) = E_{s+1}(n, m) - \mathcal{S}(E_s(n, m)) + C_{s,m}.\]
-Every binomial term in $E_s$ has lower index $m - 1 - j \le s - 1$, so $\deg_n E_s \le s - 1$ and $\deg_n \mathcal{S}(E_s) \le s$; similarly $\deg_n E_{s+1} \le s$. Thus $\deg_n R_s \le s$.
+Every binomial term in $E_s$ has lower index $m - 1 - j \le s - 1$, so $\deg_n E_s \le s - 1$ and $\deg_n \mathcal{S}(E_s) \le s$; similarly $\deg_n E_{s+1} \le s$. Thus $\deg_n R_s \le s$. Moreover, since $E_s$ and $E_{s+1}$ are integer linear combinations of generalized binomial polynomials $\binom{n - a}{k}$ ($a \ge 1, k \ge 0$), each of which expands in the binomial basis with integer coefficients $\binom{-a}{j} \in \mathbb{Z}$, and $\mathcal{S}$ preserves integrality in the binomial basis while $C_{s,m} \in \mathbb{Z}$, every binomial-basis coefficient of $R_s(n, m)$ is an integer.
 
 For $s = 0$, we have $B_{0,0}(n, m) = \binom{n-1}{m-1}$, so
 \[\partial^{\mathrm{poly}}(S_0(n, m)) = \binom{n-1}{m} + \sum_{j=0}^{m-2} \sum_{q=0}^{T_{0,j+1}-1} \binom{n - D_{0,j+1} - q}{m - 1 - j}.\]
@@ -197,15 +253,15 @@ Suppose $n \ge N_4(s, A, b^{\mathrm{off}})$ and $1 \le D \le A \binom{n}{s-1}$, 
 \end{lemma}
 
 \begin{proof}
-Since $\binom{s}{s} = 1 \le D$, such a least integer $L \ge s$ exists.
+Since $s \ge 2$, we have $\binom{L}{s} \to \infty$ as $L \to \infty$, so a least integer $L \ge s$ with $D \le \binom{L}{s}$ exists.
 
-\emph{Case 1: $L \le 2s$.} Because $n \ge 2s^2$ and $s \ge 2$, we have $2s < n/2 \le n - b^{\mathrm{off}} = b$. Also $\binom{L}{s+1} \le \binom{2s}{s+1} \le n \le \binom{n}{s}$ (since $s \le n - 1$).
+\emph{Case 1: $L \le 2s$.} Since $n \ge 2^{s^2 + 2s}(sA)^{s+1} \ge 2^{4s} s$ (for $s \ge 2, A \ge 1$), we have $2s < n/2 \le n - b^{\mathrm{off}} = b$. Also $\binom{L}{s+1} \le \binom{2s}{s+1} \le n \le \binom{n}{s}$ (since $s \le n - 1$).
 
 \emph{Case 2: $L \ge 2s + 1$.} By minimality of $L$, $\binom{L-1}{s} < D \le A\binom{n}{s-1}$. For each $0 \le i \le s - 1$, we have $L - 1 - i \ge L - s \ge L/2$, hence
 \[\left(\frac{L}{2}\right)^s \le \prod_{i=0}^{s-1}(L - 1 - i) = s!\binom{L - 1}{s} < s! A \binom{n}{s-1} = sA \prod_{i=0}^{s-2}(n - i) \le sA \, n^{s-1},\]
 so $L^s < 2^s sA \, n^{s-1}$. Since $s \ge 2$, we have $s^2 + 2s \ge 2s + 4 > 2s$, so $n \ge 2^{2s} sA$, giving $L^s < (n/2)^s$ and hence $L < n/2 \le n - b^{\mathrm{off}} = b$. Raising $L^s < 2^s sA \, n^{s-1}$ to the $(s + 1)$-th power yields
 \[(L^{s+1})^s = (L^s)^{s+1} < (2^s sA)^{s+1} n^{s^2 - 1} \le 2^{-s} n^{s^2} = \left(\frac{n^s}{2}\right)^s\]
-by $n \ge 2^{s^2 + 2s}(sA)^{s+1}$. Taking $s$-th roots gives $L^{s+1} < n^s / 2$. On the other hand, since $n \ge 2s^2$, Bernoulli's inequality $(1 - x)^s \ge 1 - sx$ gives
+by $n \ge 2^{s^2 + 2s}(sA)^{s+1}$. Taking positive $s$-th roots gives $L^{s+1} < n^s / 2$. On the other hand, since $n \ge 2s^2$, Bernoulli's inequality $(1 - x)^s \ge 1 - sx$ gives
 \[s!\binom{n}{s} = \prod_{i=0}^{s-1}(n - i) \ge (n - s)^s = n^s\left(1 - \frac{s}{n}\right)^s \ge n^s\left(1 - \frac{s^2}{n}\right) \ge \frac{n^s}{2}.\]
 Therefore $(s + 1)!\binom{L}{s+1} \le L^{s+1} < n^s/2 \le s!\binom{n}{s}$, and hence $\binom{L}{s+1} < \binom{n}{s}$.
 \end{proof}
@@ -231,13 +287,15 @@ Subtracting $k = \DeltaOp_n(m) - 1$ and using $R_0(n, m) \equiv 0$ (Lemma~\ref{l
 \[y_1 = S_1(n, m) + b_0 + 1.\]
 By Lemma~\ref{lem:pairing}(4), $p_0 = T_{0,0} + \sum_{j=1}^{m-1} T_{0,j} = 1 + \sum_{j=0}^{m-2} T_{1,j} = 1 + p_1$, so $b_0 + 1 = n - m - p_1 = b_1 = \binom{b_1}{1}$. Thus $c_1 := b_1^{\mathrm{off}}$ satisfies (1) with equality.
 
-\emph{Step $s \to s + 1$ for $2 \le s \le m - 2$ (and $s = 1 \to 2$ when $m \ge 3$).}
+\emph{Step $s \to s + 1$ for $1 \le s \le m - 2$ (when $m \ge 3$).}
 Suppose $y_s \ge S_s(n, m) + \binom{n - c_s}{s}$ with $c_s \ge b_s^{\mathrm{off}}$. Set $D_s := \binom{b_s}{s} - \binom{n - c_s}{s}$.
 \begin{itemize}
-\item If $c_s = b_s^{\mathrm{off}}$ (which always holds at $s = 1$), then $D_s = 0$ and $\binom{n - c_s}{s} = \binom{b_s}{s}$. Since $n \ge m + s + p_s + 1$, we have $b_s \ge s + 1$, so $\binom{b_s}{s} = \binom{b_s}{b_s - s} < \binom{b_s + 1}{b_s - s}$ is a valid single-term $(b_s - s)$-binomial representation whose shadow is $\binom{b_s}{b_s - s - 1} = \binom{b_s}{s + 1}$. Lemma~\ref{lem:kkr}(1,3) then gives $u_{m+s+1}(k) \ge \partial^{\mathrm{poly}}(S_s(n, m)) + \binom{b_s}{s+1}$ with zero shadow drop (put $L_s := 0$, so $\binom{L_s}{s+1} = 0$).
+\item If $c_s = b_s^{\mathrm{off}}$ (which always holds at $s = 1$), then $D_s = 0$ and $\binom{n - c_s}{s} = \binom{b_s}{s}$. Since $n \ge m + s + p_s + 1$, we have $b_s \ge s + 1$, so $b_s - s \ge 1$ and $\binom{b_s}{s} = \binom{b_s}{b_s - s} < \binom{b_s + 1}{b_s - s}$ is a valid single-term $(b_s - s)$-binomial representation whose shadow is $\binom{b_s}{b_s - s - 1} = \binom{b_s}{s + 1}$. Lemma~\ref{lem:kkr}(1,3) then gives $u_{m+s+1}(k) \ge \partial^{\mathrm{poly}}(S_s(n, m)) + \binom{b_s}{s+1}$ with zero shadow drop (put $L_s := 0$, so $\binom{L_s}{s+1} = 0$).
 \item If $c_s > b_s^{\mathrm{off}}$ (which can only occur for $s \ge 2$), telescoping gives
 \[D_s = \sum_{q=1}^{c_s - b_s^{\mathrm{off}}} \binom{b_s - q}{s - 1} \le A_s \binom{n}{s - 1}, \qquad A_s := c_s - b_s^{\mathrm{off}} \ge 1.\]
-For $n \ge N_4(s, A_s, b_s^{\mathrm{off}})$, Lemma~\ref{lem:drop} yields an integer $L_s$ with $s \le L_s < b_s$ such that $D_s \le \binom{L_s}{s}$ and $\binom{L_s}{s+1} \le \binom{n}{s}$. Then $y_s \ge S_s(n, m) + \bigl(\binom{b_s}{s} - \binom{L_s}{s}\bigr)$. Since $\binom{b_s}{s} - \binom{L_s}{s} < \binom{b_s}{s} \le \binom{b_s + 1}{s}$ (by $L_s \ge s$), monotonicity of $\partial_{n - m - s}$ and Lemma~\ref{lem:kkr}(1,2,3) give
+Ensuring $n \ge c_s + s$ gives $n - c_s \ge s$, so $D_s \ge 1$. For $n \ge N_4(s, A_s, b_s^{\mathrm{off}})$, Lemma~\ref{lem:drop} yields an integer $L_s$ with $s \le L_s < b_s$ such that $D_s \le \binom{L_s}{s}$ and $\binom{L_s}{s+1} \le \binom{n}{s}$. Then $y_s \ge S_s(n, m) + \bigl(\binom{b_s}{s} - \binom{L_s}{s}\bigr)$. Because $L_s \ge s$ and $b_s > s$, the concatenation threshold at rank $r'_s = b_s - s$ holds:
+\[\binom{b_s}{s} - \binom{L_s}{s} < \binom{b_s}{s} < \binom{b_s + 1}{s + 1} = \binom{b_s + 1}{b_s - s}.\]
+Monotonicity of $\partial_{n - m - s}$ and Lemma~\ref{lem:kkr}(1,2,3) therefore give
 \[u_{m+s+1}(k) \ge \partial^{\mathrm{poly}}(S_s(n, m)) + \binom{b_s}{s+1} - \binom{L_s}{s+1}.\]
 \end{itemize}
 In both cases (with $\binom{L_s}{s+1} \le \binom{n}{s}$), subtracting $k = \DeltaOp_n(m) - 1$ yields
@@ -246,7 +304,7 @@ By Lemma~\ref{lem:residual}, $R_s(n, m) = \sum_{i=0}^s \alpha_{s,i}\binom{n}{i}$
 \[\binom{L_s}{s+1} - R_s(n, m) \le (M_s + 1)\binom{n}{s}.\]
 Define $c_{s+1} := \max(b_{s+1}^{\mathrm{off}},\; c_s,\; b_s^{\mathrm{off}} + M_s + 2)$. By telescoping,
 \[\binom{b_s}{s+1} - \binom{n - c_{s+1}}{s+1} = \sum_{q=1}^{c_{s+1} - b_s^{\mathrm{off}}} \binom{b_s - q}{s} \ge (M_s + 2)\binom{n - c_{s+1}}{s}.\]
-For any integers $n > s + c$ and $s \ge 1$, Bernoulli's inequality yields
+For any integers $c \ge 0$, $s \ge 1$, and $n > s + c$, Bernoulli's inequality yields
 \begin{equation}\label{eq:binom-ratio-bernoulli}
 \frac{\binom{n - c}{s}}{\binom{n}{s}} = \prod_{i=0}^{s-1}\left(1 - \frac{c}{n - i}\right) \ge \left(1 - \frac{c}{n - s}\right)^s \ge 1 - \frac{sc}{n - s}.
 \end{equation}
@@ -255,22 +313,22 @@ Hence for $n \ge s + s c_{s+1}(M_s + 2)$, we obtain $(M_s + 2)\binom{n - c_{s+1}
 
 \emph{Final step $s = m - 1 \to m$.} Here $S_{m-1}(n, m) = B_{m-1,0}(n, m) = \binom{n - m}{m - 1}$, $p_{m-1} = 1$, $b_{m-1}^{\mathrm{off}} = m + 1$, and $b_{m-1} = n - m - 1$.
 \begin{itemize}
-\item If $m = 2$, then $s = 1$, $c_1 = b_1^{\mathrm{off}} = 3$, and $y_1 = \binom{n-2}{1} + \binom{n-3}{1}$. Thus $u_4(k) = \binom{n-2}{2} + \binom{n-3}{2}$, and
-\[y_2 = \binom{n-2}{2} + \binom{n-3}{2} - \binom{n}{2} + \binom{n}{1} + 1 = \frac{n^2 - 7n + 20}{2} \ge \frac{1}{2}\binom{n}{2}\]
-for all $n \ge 100m^2 = 400$ (indeed, for all $n \ge 12$).
+\item If $m = 2$, then $s = 1$, $c_1 = b_1^{\mathrm{off}} = 3$, and $y_1 = \binom{n-2}{1} + \binom{n-3}{1}$. Thus $u_4(k) = \binom{n-2}{2} + \binom{n-3}{2}$, and expanding directly gives
+\[y_2 = \binom{n-2}{2} + \binom{n-3}{2} - \binom{n}{2} + \binom{n}{1} + 1 = \frac{n^2 - 9n + 20}{2}.\]
+Since $y_2 - \frac{1}{2}\binom{n}{2} = \frac{n^2 - 17n + 40}{4}$ has larger root $\frac{17 + \sqrt{129}}{2} < 15$, we have $y_2 \ge \frac{1}{2}\binom{n}{2}$ for all $n \ge 15$, and in particular for all $n \ge 100m^2 = 400$.
 \item If $m \ge 3$, then $s = m - 1 \ge 2$. Applying the same shadow-drop step (using Lemma~\ref{lem:drop} if $c_{m-1} > m + 1$, or zero drop if $c_{m-1} = m + 1$) gives $\binom{L_{m-1}}{m} \le \binom{n}{m-1}$ and
 \[u_{2m}(k) \ge \binom{n - m}{m} + \binom{n - m - 1}{m} - \binom{L_{m-1}}{m} \ge 2\binom{n - m - 1}{m} - \binom{n}{m - 1}.\]
 Subtracting $k = \binom{n}{m} - \binom{n}{m-1} - 1$ yields
 \[y_m \ge 2\binom{n - m - 1}{m} - \binom{n}{m} + 1.\]
-For $n \ge 100m^2$, inequality~\eqref{eq:binom-ratio-bernoulli} with $s = m$ and $c = m + 1$ gives
+For $n \ge 100m^2$, inequality~\eqref{eq:binom-ratio-bernoulli} with $s = m$ and $c = m + 1 > 0$ gives
 \[\frac{\binom{n - m - 1}{m}}{\binom{n}{m}} \ge 1 - \frac{m(m + 1)}{n - m} \ge 1 - \frac{2m^2}{99m^2} > \frac{3}{4},\]
 so $2\binom{n - m - 1}{m} - \binom{n}{m} \ge \frac{1}{2}\binom{n}{m}$, proving (2).
 \end{itemize}
-Taking $N_1(m)$ to be the maximum of $100m^2$, $m + s + p_s + 1$ for $0 \le s \le m - 1$, $N_4(s, A_s, b_s^{\mathrm{off}})$ for every $s \in [2, m - 1]$ with $c_s > b_s^{\mathrm{off}}$, and $s + s c_{s+1}(M_s + 2)$ for $1 \le s \le m - 2$ completes the proof.
+Taking $N_1(m)$ to be the maximum of $100m^2$, $m + s + p_s + 1$ and $c_s + s$ for $0 \le s \le m - 1$, $N_4(s, A_s, b_s^{\mathrm{off}})$ for every $s \in [2, m - 1]$ with $c_s > b_s^{\mathrm{off}}$, and $s + s c_{s+1}(M_s + 2)$ for $1 \le s \le m - 2$ gives an explicit, finite, computable threshold (with $N_1(2) = 400$).
 \end{proof}
 
 \begin{remark}
-Note that $c_1 = b_1^{\mathrm{off}} = c_0 - 1$ (since $p_0 = p_1 + 1$), while $c_1 \le c_2 \le \dots \le c_{m-1}$ holds by definition.
+In Lemma~\ref{lem:staircase}, we have $c_0 = c_1 + 1$ (since $p_0 = p_1 + 1$), while $c_1 \le c_2 \le \dots \le c_{m-1}$ holds by definition.
 \end{remark}
 
 \begin{lemma}[Universal Launch and LYM Survival]\label{lem:lym}
@@ -292,21 +350,21 @@ so $y_m \ge \binom{a}{m} - \binom{a - K}{m}$. By monotonicity of $\partial_{n - 
 For every $2m + 1 \le i \le n - m - 1$, define
 \[\beta_i := \min\!\left(1,\; \frac{u_i(k) - k}{\binom{a}{n - i}}\right).\]
 At $i = 2m + 1$, we have $n - i = a - m - 1$, so $\binom{a}{n - i} = \binom{a}{m + 1}$. Using $k < \binom{n}{m}$,
-\[\frac{u_{2m+1}(k) - k}{\binom{a}{m + 1}} > 1 - \frac{\binom{a - K}{m + 1}}{\binom{a}{m + 1}} - c_1, \qquad c_1 := \frac{\binom{n}{m}}{\binom{a}{m + 1}}.\]
+\[\frac{u_{2m+1}(k) - k}{\binom{a}{m + 1}} > 1 - \frac{\binom{a - K}{m + 1}}{\binom{a}{m + 1}} - \rho_1, \qquad \rho_1 := \frac{\binom{n}{m}}{\binom{a}{m + 1}}.\]
 For the first subtracted term, since $K/a \ge \frac{n/(5m)}{n} = \frac{1}{5m}$ and $1 - x \le e^{-x}$ for all $x \in \mathbb{R}$,
 \[\frac{\binom{a - K}{m + 1}}{\binom{a}{m + 1}} = \prod_{j=0}^m \frac{a - K - j}{a - j} \le \left(1 - \frac{K}{a}\right)^{m+1} \le \left(1 - \frac{1}{5m}\right)^{m+1} \le e^{-(m+1)/(5m)} \le e^{-1/5}.\]
 Because $e^{1/5} > 1 + \frac{1}{5} = \frac{6}{5}$, we have $1 - e^{-1/5} > \frac{1}{6}$.
 
-To bound $c_1$ and $c_2 := \binom{n}{m} / \binom{a}{m + 2}$, observe that for $m \ge 2$ and $n \ge 100m^2$:
+To bound $\rho_1$ and $\rho_2 := \binom{n}{m} / \binom{a}{m + 2}$, observe that for $m \ge 2$ and $n \ge 100m^2$:
 \begin{itemize}
-\item By~\eqref{eq:binom-ratio-bernoulli} with $s = c = m$, $\frac{\binom{a}{m}}{\binom{n}{m}} \ge 1 - \frac{m^2}{n - m} \ge 1 - \frac{1}{99} = \frac{98}{99} > \frac{5}{6}$, so $\frac{\binom{n}{m}}{\binom{a}{m}} < \frac{6}{5}$.
+\item By~\eqref{eq:binom-ratio-bernoulli} with $s = c = m > 0$, $\frac{\binom{a}{m}}{\binom{n}{m}} \ge 1 - \frac{m^2}{n - m} \ge 1 - \frac{1}{99} = \frac{98}{99} > \frac{5}{6}$, so $\frac{\binom{n}{m}}{\binom{a}{m}} < \frac{6}{5}$.
 \item Since $2m + 1 \le \frac{5}{2}m \le \frac{5}{4}m^2 \le \frac{1}{80}n < \frac{1}{10}n$, both $a - m = n - 2m$ and $a - m - 1 = n - 2m - 1$ exceed $\frac{9}{10}n$.
 \item Since $m \ge 2$, we have $m + 1 \le \frac{3}{2}m$ and $m + 2 \le 2m$.
 \end{itemize}
 Therefore
-\[c_1 = \frac{m + 1}{a - m} \cdot \frac{\binom{n}{m}}{\binom{a}{m}} \le \frac{(3/2)m}{(9/10)n} \cdot \frac{6}{5} = \frac{2m}{n} \le \frac{2}{100m} \le \frac{1}{100},\]
+\[\rho_1 = \frac{m + 1}{a - m} \cdot \frac{\binom{n}{m}}{\binom{a}{m}} \le \frac{(3/2)m}{(9/10)n} \cdot \frac{6}{5} = \frac{2m}{n} \le \frac{2}{100m} \le \frac{1}{100},\]
 and
-\[n c_2 = n \cdot \frac{m + 2}{a - m - 1} \cdot c_1 \le n \cdot \frac{2m}{(9/10)n} \cdot \frac{2m}{n} = \frac{40}{9} \cdot \frac{m^2}{n} \le \frac{40}{900} = \frac{2}{45}.\]
+\[n \rho_2 = n \cdot \frac{m + 2}{a - m - 1} \cdot \rho_1 \le n \cdot \frac{2m}{(9/10)n} \cdot \frac{2m}{n} = \frac{40}{9} \cdot \frac{m^2}{n} \le \frac{40}{900} = \frac{2}{45}.\]
 Consequently $\frac{u_{2m+1}(k) - k}{\binom{a}{m+1}} > \frac{1}{6} - \frac{1}{100} = \frac{47}{300} > \frac{1}{8}$, and thus $\beta_{2m+1} \ge \frac{1}{8}$.
 
 \emph{Step 3: LYM survival up to level $n - m - 1$.}
@@ -316,39 +374,39 @@ Recall the LYM shadow inequality: for any integers $1 \le r \le a$ and $0 \le x 
 \[u_{i+1}(k) = \partial_r(u_i(k) - k) \ge \partial_r(x_i) \ge \beta_i \binom{a}{r - 1}.\]
 Hence $\frac{u_{i+1}(k) - k}{\binom{a}{r - 1}} \ge \beta_i - \frac{k}{\binom{a}{r - 1}}$, and since $\beta_i \le 1$, we deduce
 \[\beta_{i+1} \ge \beta_i - \frac{k}{\binom{a}{n - i - 1}}.\]
-Summing from $i = 2m + 1$ to $l - 1$ (for any $2m + 1 \le l \le n - m - 1$), the index $t = n - i - 1$ runs over a subset of $\{m + 1, m + 2, \dots, a - m - 2\}$. There are at most $a - 2m - 2 < n$ terms in total; the single boundary term $t = m + 1$ is bounded by $k / \binom{a}{m+1} < c_1$, while every remaining term satisfies $m + 2 \le t \le a - m - 2$ and therefore $\binom{a}{t} \ge \binom{a}{m + 2}$ by unimodality and symmetry of binomial coefficients. Thus
-\[\beta_l \ge \beta_{2m+1} - \sum_{t = m + 1}^{a - m - 2} \frac{k}{\binom{a}{t}} > \frac{1}{8} - (c_1 + n c_2) \ge \frac{1}{8} - \left(\frac{1}{100} + \frac{2}{45}\right) = \frac{1}{8} - \frac{49}{900} = \frac{127}{1800} > 0.\]
-(In particular, checking inductively for $l = 2m + 1, \dots, n - m - 1$ confirms $\beta_l > 0$ at every step, since the partial sum is strictly smaller than the full sum.) Hence $u_l(k) > k$ for all $2m + 1 \le l \le n - m - 1$, and $u_{2m}(k) - k = y_m > 0$ by hypothesis.
+Summing from $i = 2m + 1$ to $l - 1$ (for any $2m + 1 \le l \le n - m - 1$), the index $t = n - i - 1$ runs over a subset of $\{m + 1, m + 2, \dots, a - m - 2\}$. There are exactly $a - 2m - 2 < n$ terms in the full index set; the single boundary term $t = m + 1$ is bounded by $k / \binom{a}{m+1} < \rho_1$, while every remaining term satisfies $m + 2 \le t \le a - m - 2$ and therefore $\binom{a}{t} \ge \binom{a}{m + 2}$ by unimodality and symmetry of binomial coefficients. Thus
+\[\beta_l \ge \beta_{2m+1} - \sum_{t = m + 1}^{a - m - 2} \frac{k}{\binom{a}{t}} > \frac{1}{8} - (\rho_1 + n \rho_2) \ge \frac{1}{8} - \left(\frac{1}{100} + \frac{2}{45}\right) = \frac{1}{8} - \frac{49}{900} = \frac{127}{1800} > 0.\]
+(Checking inductively for $l = 2m + 1, \dots, n - m - 1$ confirms $\beta_l > 0$ at every step, since each partial sum is at most the full sum.) Hence $u_l(k) > k$ for all $2m + 1 \le l \le n - m - 1$, and $u_{2m}(k) - k = y_m > 0$ by hypothesis.
 \end{proof}
 
 \subsection{Completion of the Proof of Theorem~\ref{thm:main}}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-For $m = 0$, take $N_0(0) = 1$; for $m = 1$, take $N_0(1) = 5$ (by~\cite[Corollary~\texttt{cor}]{BS2000} and~\cite{Bajnok1998}). For $m \ge 2$, let $N_1(m)$ be the explicit threshold from Lemma~\ref{lem:staircase}, and define
+For $m = 0$, take $N_0(0) = 1$; for $m = 1$, take $N_0(1) = 5$ (by~\cite[Corollary~3]{BS2000} and Proposition~\ref{prop:upper-bound}). For $m \ge 2$, let $N_1(m)$ be the explicit threshold from Lemma~\ref{lem:staircase}, and define
 \[N_0(m) := \max(N_1(m) + 1,\; 4m + 4).\]
 (Note that $N_1(m) \ge 100m^2 > 4m + 4$ already for $m \ge 2$, so $N_0(m) = N_1(m) + 1$.)
 
-\emph{Proof of~(1) and~(3).} Let $n \ge N_1(m)$ and $2m \le l \le n - m - 1$. Lemmas~\ref{lem:staircase} and~\ref{lem:lym} give $u_i(k) > k$ for all $m \le i \le n - m - 1$, where $k = \DeltaOp_n(m) - 1$. In particular $u_l(k) > k$, so by~\cite[Theorem~\texttt{quantitative}]{BS2000}, $g_n(m, l) \ge \DeltaOp_n(m)$. On the other hand,~\cite[Theorem~\texttt{main}]{Bajnok1998} proves $h_n(m, l) \le \DeltaOp_n(m)$ for all $2m \le l \le n - m$. Since $g_n(m, l) \le h_n(m, l)$, we conclude $g_n(m, l) = h_n(m, l) = \DeltaOp_n(m)$.
+\emph{Proof of~(1) and~(3).} Let $n \ge N_1(m)$ and $2m \le l \le n - m - 1$. Lemmas~\ref{lem:staircase} and~\ref{lem:lym} give $u_i(k) > k$ for all $m \le i \le n - m - 1$, where $k = \DeltaOp_n(m) - 1$. In particular $u_l(k) > k$, so by~\cite[Theorem~6]{BS2000}, $g_n(m, l) \ge \DeltaOp_n(m)$. On the other hand, Proposition~\ref{prop:upper-bound} proves $h_n(m, l) \le \DeltaOp_n(m)$ for all $2m \le l \le n - m$. Since $g_n(m, l) \le h_n(m, l)$, we conclude $g_n(m, l) = h_n(m, l) = \DeltaOp_n(m)$.
 
 \emph{Proof of~(2).} Let $n \ge N_0(m)$, so $n - 1 \ge N_1(m)$ and $n \ge 4m + 4$. By Part~(1) applied to $n - 1$, we have $g_{n-1}(m, l) = \DeltaOp_{n-1}(m)$ for all $2m \le l \le n - m - 2$.
 \begin{itemize}
-\item If $n = 2t + 1$ is odd, take $l = t$. Since $n \ge 4m + 4$, we have $2m \le t \le n - m - 2$, $m \le t < n/2$, and $n/2 - 1 < t \le n - m - 2$. Propositions~\texttt{complement} and~\texttt{symm} of~\cite{BS2000} give $g_{n-1}(m, t) \le g_n(m, n - m) \le g_{n-1}(m, t)$, hence $g_n(m, n - m) = \DeltaOp_{n-1}(m)$.
-\item If $n = 2t$ is even, take $l_1 = t - 1$ and $l_2 = t$. Since $n \ge 4m + 4$, both $l_1$ and $l_2$ lie in $[2m, n - m - 2]$, with $m \le l_1 < n/2$ and $n/2 - 1 < l_2 \le n - m - 2$. Propositions~\texttt{complement} and~\texttt{symm} give $g_{n-1}(m, l_2) \le g_n(m, n - m) \le g_{n-1}(m, l_1)$, hence $g_n(m, n - m) = \DeltaOp_{n-1}(m)$.
+\item If $n = 2t + 1$ is odd, take $l = t$. Since $n \ge 4m + 4$, we have $2m \le t \le n - m - 2$, $m \le t < n/2$, and $n/2 - 1 < t \le n - m - 2$. Propositions~7 and~10 of~\cite{BS2000} give $g_{n-1}(m, t) \le g_n(m, n - m) \le g_{n-1}(m, t)$, hence $g_n(m, n - m) = \DeltaOp_{n-1}(m)$.
+\item If $n = 2t$ is even, take $l_1 = t - 1$ and $l_2 = t$. Since $n \ge 4m + 4$, both $l_1$ and $l_2$ lie in $[2m, n - m - 2]$, with $m \le l_1 < n/2$ and $n/2 - 1 < l_2 \le n - m - 2$. Propositions~7 and~10 of~\cite{BS2000} give $g_{n-1}(m, l_2) \le g_n(m, n - m) \le g_{n-1}(m, l_1)$, hence $g_n(m, n - m) = \DeltaOp_{n-1}(m)$.
 \end{itemize}
-(This exact parity argument is formalized in Lean as \texttt{part2\_from\_part1}.) Finally, $\DeltaOp_{n-1}(m) = g_n(m, n - m) \le h_n(m, n - m) \le \DeltaOp_n(m)$ follows from $g_n \le h_n$ and~\cite[Theorem~\texttt{main}]{Bajnok1998}.
+(This exact parity argument is formalized in Lean as \texttt{part2\_from\_part1}.) Finally, $\DeltaOp_{n-1}(m) = g_n(m, n - m) \le h_n(m, n - m) \le \DeltaOp_n(m)$ follows from $g_n \le h_n$ and Proposition~\ref{prop:upper-bound}.
 \end{proof}
 
 \section{Finite Exact Computations and Pairing Data}
 
-Theorem~\ref{thm:main} is proved purely analytically for all $m \ge 0$ and all $n \ge N_0(m)$. Separately, we ran an exact zero-float Python verifier (\texttt{scripts/verify\_zero\_float.py}, using only integer arithmetic, \texttt{math.comb}, \texttt{fractions.Fraction}, and \texttt{sympy}) to check benchmark tables, pairing sequences, polynomial identities on finite ranges, and finite phase-transition thresholds for small $m$.
+Theorem~\ref{thm:main} is proved purely analytically for all $m \ge 0$ and all $n \ge N_0(m)$. Separately, we ran an exact zero-float Python verifier (\texttt{scripts/verify\_zero\_float.py}, using only integer arithmetic, \texttt{//}, \texttt{math.comb}, \texttt{fractions.Fraction}, and \texttt{sympy}) to check benchmark tables, the replacement upper-bound construction for $1 \le m \le 4$, pairing sequences, polynomial identities on finite ranges, and finite phase-transition thresholds for small $m$.
 
 \subsection{Benchmark Table of Bajnok and Shahriari (2000)}
 
-Table~\ref{tab:bs2} reproduces the exact values of $g_{100}(4, l)$ reported in~\cite{BS2000} via Theorem~\texttt{quantitative}. Note that $n = 100$ lies only four above the exact transition threshold $n = 96$ for $l = n - m - 1$ (Table~\ref{tab:thresholds}).
+Table~\ref{tab:bs2} reproduces the exact values of $g_{100}(4, l)$ reported in~\cite[p.~10]{BS2000} via Theorem~6 (where the original table combines $8 \le l \le 95$ into a single entry $3759525$; we list its first representative $l = 8$). Note that $n = 100$ lies four above the observed finite transition $n = 96$ for $l = n - m - 1$ (Table~\ref{tab:thresholds}).
 
 \begin{table}[ht]
 \centering
-\caption{Exact values of $g_{100}(4, l)$ computed by \texttt{scripts/verify\_zero\_float.py} via~\cite[Theorem~\texttt{quantitative}]{BS2000}.}
+\caption{Exact values of $g_{100}(4, l)$ computed by \texttt{scripts/verify\_zero\_float.py} via~\cite[Theorem~6]{BS2000}.}
 \label{tab:bs2}
 \begin{tabular}{rl}
 \toprule
@@ -386,19 +444,19 @@ $j$ & $D_{0,j}$ & $T_{0,j}$ \\
 \end{tabular}
 \end{table}
 
-\subsection{Exact Finite Phase-Transition Thresholds}
+\subsection{Finite Phase-Transition Thresholds}
 
-Table~\ref{tab:thresholds} records the computed finite thresholds at which $g_n(m, l) = \DeltaOp_n(m)$ begins to hold on the checked finite ranges. For $m = 2$, the full-range equality $g_n(2, n - 3) = \DeltaOp_n(2)$ holds at $n = 7$, fails on the finite window $n \in \{8, 9, 10, 11, 12\}$, and holds for every checked $13 \le n \le 60$; similarly $g_5(2, 4) = 4 < 5 = \DeltaOp_5(2)$ and $g_n(2, 4) = \DeltaOp_n(2)$ for every checked $6 \le n \le 60$. The reported numbers for $m = 1$ through $5$ are exact within the finite ranges explicitly tested by \texttt{scripts/verify\_zero\_float.py} (not a proof of sharpness for all larger $n$, though Theorem~\ref{thm:main} proves that equality holds for all $n \ge N_0(m)$).
+Table~\ref{tab:thresholds} records the computed finite thresholds at which $g_n(m, l) = \DeltaOp_n(m)$ begins to hold on the checked finite ranges within the admissible domain $2m \le l \le n - m - 1$ (so $n \ge 3m + 1$ for $l = 2m$; outside this domain, note that $g_3(1, 2) = 2 = \DeltaOp_3(1)$). For $m = 2$, the full-range equality $g_n(2, n - 3) = \DeltaOp_n(2)$ holds at $n = 7$, fails on the finite window $n \in \{8, 9, 10, 11, 12\}$, and holds for every checked $13 \le n \le 60$; for $l = 2m = 4$ within the admissible range $n \ge 6$, $g_n(2, 4) = \DeltaOp_n(2)$ holds for every checked $6 \le n \le 60$ (under the extended definition $l = n - m + 1$, complement symmetry gives $g_5(2, 4) = g_5(1, 3) = 4 < 5 = \DeltaOp_5(2)$). The reported numbers for $m = 1$ through $5$ are exact within the finite ranges explicitly tested by \texttt{scripts/verify\_zero\_float.py}; they do not by themselves prove global stabilization beyond those ranges, which is proved analytically by Theorem~\ref{thm:main} for all $n \ge N_0(m)$.
 
 \begin{table}[ht]
 \centering
-\caption{Computed finite phase-transition thresholds for $g_n(m, 2m) = \DeltaOp_n(m)$ and $g_n(m, n - m - 1) = \DeltaOp_n(m)$ (top), and exact certified brackets $[n_{\mathrm{lo}}, n_{\mathrm{hi}}]$ for $g_n(m, 2m)$ where $n_{\mathrm{lo}}$ fails and $n_{\mathrm{hi}}$ succeeds (bottom).}
+\caption{Computed finite phase-transition thresholds (within $2m \le l \le n - m - 1$) for $g_n(m, 2m) = \DeltaOp_n(m)$ and $g_n(m, n - m - 1) = \DeltaOp_n(m)$ (top), and exact certified endpoint pairs $[n_{\mathrm{lo}}, n_{\mathrm{hi}}]$ for $g_n(m, 2m)$ where $n_{\mathrm{lo}}$ fails and $n_{\mathrm{hi}}$ succeeds (bottom).}
 \label{tab:thresholds}
 \begin{tabular}{rrrl}
 \toprule
 $m$ & $l = 2m$ & $l = n - m - 1$ & Finite range / note \\
 \midrule
-1 & 4 & 4 & $g_n(1, n-1) = \DeltaOp_{n-1}(1)$ from $n = 5$~\cite{BS2000} \\
+1 & 4 & 4 & Admissible $n \ge 4$; $g_n(1, n-1) = \DeltaOp_{n-1}(1)$ from $n = 5$~\cite{BS2000} \\
 2 & 6 & 13 & Checked $6 \le n \le 60$; $n \in \{8,9,10,11,12\}$ fail for $l = n - 3$ \\
 3 & 20 & 25 & Checked to $n = 40$; $g_n(3, n-3) = \DeltaOp_{n-1}(3)$ first at $n = 26$ \\
 4 & 93 & 96 & Checked to $n = 105$; $g_n(4, n-4) = \DeltaOp_{n-1}(4)$ first at $n = 97$ \\
@@ -419,22 +477,22 @@ $m$ & $n_{\mathrm{lo}}$ (fails) & $n_{\mathrm{hi}}$ (succeeds) & Test level \\
 
 \section{Verification Architecture and Honest Scope Labeling}
 
-To ensure strict reproducibility, every claim in this paper is separated into four distinct verification layers:
+All companion code, verification scripts, tests, CI workflows, and Lean~4.36.0 source files are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/bajnok-shahriari-cutset-resolution}. Every claim in this manuscript is separated into four distinct verification layers:
 \begin{enumerate}
-\item \textbf{Analytical proofs (this manuscript):} Theorem~\ref{thm:main} (all three parts, for all $m \ge 0$ and all $n \ge N_0(m)$) is proved analytically via Lemmas~\ref{lem:pairing} through~\ref{lem:lym}, together with the cited results of~\cite{Bajnok1998} and~\cite{BS2000}.
-\item \textbf{Exact zero-float computation (\texttt{scripts/verify\_zero\_float.py}):} Verified to have AST counts $(0, 0, 0)$ for float literals, \texttt{float()} calls, and floating-point library imports. Checks \texttt{shadow\_fast} against element-by-element \texttt{shadow\_naive} for $1 \le r \le 10$ and $0 \le x \le \min(400, \binom{12}{r})$; reproduces Table~\ref{tab:bs2}; checks full $(u, v)$ equivalence of~\cite[Theorem~\texttt{quantitative}]{BS2000} against $u_l \le k$ for $(m, n) \in \{2\} \times [5, 15] \cup \{3\} \times [8, 14]$ and $2m \le l < n - m$; verifies Lemma~\ref{lem:pairing} polynomial identities for $0 \le s \le 3$ and $s + 1 \le m \le 5$ and Lemma~\ref{lem:residual} degree bounds (including $R_0 \equiv 0$) for $2 \le m \le 5$ and $0 \le s \le m - 2$ via \texttt{sympy}; verifies exact \texttt{Fraction} inequalities of Lemma~\ref{lem:lym} at $n = 100m^2$ for $m \in \{2, 3, 4, 5, 6, 8, 10, 12, 16\}$; and verifies Table~\ref{tab:thresholds} over the stated finite ranges.
+\item \textbf{Analytical proofs (this manuscript):} Theorem~\ref{thm:main} (all three parts, for all $m \ge 0$ and all $n \ge N_0(m)$) is proved analytically via Proposition~\ref{prop:upper-bound} and Lemmas~\ref{lem:pairing} through~\ref{lem:lym}, together with Theorem~6, Corollary~3, and Propositions~7 and~10 of~\cite{BS2000}.
+\item \textbf{Exact zero-float computation (\texttt{scripts/verify\_zero\_float.py}):} Audited by \texttt{tests/test\_all.py} to have AST counts $(0, 0, 0, 0)$ for float literals, \texttt{float()} calls, floating-point library imports, and true-division operators (\texttt{/}). Checks \texttt{shadow\_fast} against element-by-element \texttt{shadow\_naive} for $1 \le r \le 10$ and $0 \le x \le \min(400, \binom{12}{r})$; reproduces Table~\ref{tab:bs2}; checks full $(u, v)$ equivalence of~\cite[Theorem~6]{BS2000} against $u_l \le k$ for $(m, n) \in \{2\} \times [5, 15] \cup \{3\} \times [8, 14]$ and $2m \le l < n - m$; verifies Lemma~\ref{lem:pairing} polynomial identities for $0 \le s \le 3$ and $s + 1 \le m \le 5$ and Lemma~\ref{lem:residual} degree bounds (including $R_0 \equiv 0$) for $2 \le m \le 5$ and $0 \le s \le m - 2$ via \texttt{sympy}; verifies exact \texttt{Fraction} inequalities of Lemma~\ref{lem:lym} at $n = 100m^2$ for $m \in \{2, 3, 4, 5, 6, 8, 10, 12, 16\}$; verifies Proposition~\ref{prop:upper-bound}'s de Bruijn grid construction, $F$-monotonicity, chain lengths, start counts, and lifted chain counts at $n = 3m$ for $1 \le m \le 4$; checks the $m = 2$ identity $y_2 = (n^2 - 9n + 20)/2$ and $n \ge 15$ threshold for $10 \le n \le 39$; and verifies Table~\ref{tab:thresholds} over the stated finite ranges.
 \item \textbf{High-precision numerical cross-check (\texttt{scripts/hp\_check.py}):} Evaluates the asymptotic ratios of Lemma~\ref{lem:lym} at $n = 100m^2$ for $m \in \{2, 3, 4, 5, 10, 20, 50, 100\}$ using 50-digit \texttt{mpmath} arithmetic. This is strictly a high-precision numerical cross-check and is \emph{not} a proof of exactness.
-\item \textbf{Lean~4.36.0 Pure-\texttt{Init} formalization (\texttt{lean/BajnokShahriari/Basic.lean}):} Built with \texttt{autoImplicit := false} and \texttt{warningAsError := true}, zero \texttt{sorry}, zero custom axioms, and re-checked by \texttt{lake env leanchecker --fresh BajnokShahriari}. Table~\ref{tab:lean} lists all 43 audited theorems verbatim from \texttt{lean/AuditAxioms.lean}. Every audited theorem depends only on a subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero uses of \texttt{Classical.choice}). Note honestly that the Lean project formalizes the core discrete combinatorial lemmas (binomial identities, KKR uniqueness/concatenation, hockey-stick run shadows, the LYM inequality, pairing recursion, offset telescoping, the shift correspondence underlying $R_0 \equiv 0$, and the abstract Part~(2) reduction), rather than formalizing Lemmas~\ref{lem:residual} through~\ref{lem:lym} end-to-end.
+\item \textbf{Lean~4.36.0 Pure-\texttt{Init} formalization (\texttt{lean/BajnokShahriari/Basic.lean}):} Built with \texttt{autoImplicit := false} and \texttt{warningAsError := true}, zero \texttt{sorry}, zero custom axioms, and re-checked by \texttt{lake env leanchecker --fresh BajnokShahriari}. Table~\ref{tab:lean} gives the complete verbatim list of all 43 audited theorem identifiers from \texttt{lean/AuditAxioms.lean} together with informal role descriptions (full Lean theorem statements reside in the companion repository). Every audited theorem depends only on a subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero uses of \texttt{Classical.choice}). Note honestly that the Lean project formalizes the core discrete combinatorial lemmas (binomial identities, KKR uniqueness/concatenation, hockey-stick run shadows, the LYM inequality, pairing recursion, offset telescoping, the shift correspondence underlying $R_0 \equiv 0$, and the abstract Part~(2) reduction), rather than formalizing Proposition~\ref{prop:upper-bound} or Lemmas~\ref{lem:residual} through~\ref{lem:lym} end-to-end.
 \end{enumerate}
 
 \begin{table}[ht]
 \centering
-\caption{Complete verbatim list of the 43 audited theorems in \texttt{lean/BajnokShahriari/Basic.lean} (Lean~4.36.0, Pure-\texttt{Init}, axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$).}
+\caption{Complete verbatim list of the 43 audited theorem identifiers (with informal role descriptions) in \texttt{lean/BajnokShahriari/Basic.lean} (Lean~4.36.0, Pure-\texttt{Init}, axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$).}
 \label{tab:lean}
 \scriptsize
 \begin{tabular}{p{0.46\textwidth}p{0.48\textwidth}}
 \toprule
-Theorem identifier & Role in proof \\
+Theorem identifier & Informal role in proof \\
 \midrule
 \texttt{binom\_zero\_right} & Base identity $\binom{n}{0} = 1$ \\
 \texttt{binom\_zero\_left\_succ} & Base identity $\binom{0}{k+1} = 0$ \\

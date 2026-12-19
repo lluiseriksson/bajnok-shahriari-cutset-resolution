@@ -110,6 +110,7 @@
     4,
     5
   ],
+  "m2_y2_identity_verified": true,
   "m3_thresholds": {
     "checked_to": 40,
     "l_2m": 20,
@@ -180,5 +181,23 @@
     876
   ],
   "shadow_sanity_pairs": 2594,
-  "thm_quantitative_equiv_checks": 180
+  "thm_quantitative_equiv_checks": 180,
+  "upper_bound_replacement_verified": [
+    {
+      "lifted_chains_at_3m": 2,
+      "m": 1
+    },
+    {
+      "lifted_chains_at_3m": 9,
+      "m": 2
+    },
+    {
+      "lifted_chains_at_3m": 48,
+      "m": 3
+    },
+    {
+      "lifted_chains_at_3m": 275,
+      "m": 4
+    }
+  ]
 }

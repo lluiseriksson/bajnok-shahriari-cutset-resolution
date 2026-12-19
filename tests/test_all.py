@@ -36,7 +36,8 @@ def test_ast_zero_float_in_verifier() -> None:
         elif isinstance(n, ast.ImportFrom) and n.module:
             if n.module.split(".")[0] in banned_mods:
                 float_imports.append(n.module)
-    assert (len(float_consts), len(float_calls), len(float_imports)) == (0, 0, 0)
+    float_divs = [n for n in ast.walk(tree) if isinstance(n, ast.Div)]
+    assert (len(float_consts), len(float_calls), len(float_imports), len(float_divs)) == (0, 0, 0, 0)
 
 
 def test_shadow_fast_matches_naive() -> None:
@@ -89,3 +90,10 @@ def test_exact_thresholds_m2_m3_m4() -> None:
     assert not vzf.is_cutset_const(93, 4, 8, vzf.delta(93, 4) - 1)
     assert vzf.is_cutset_const(95, 4, 90, vzf.delta(95, 4) - 1)
     assert not vzf.is_cutset_const(96, 4, 91, vzf.delta(96, 4) - 1)
+
+
+def test_m2_y2_polynomial_and_threshold() -> None:
+    for n in range(10, 40):
+        y2 = math.comb(n - 2, 2) + math.comb(n - 3, 2) - math.comb(n, 2) + n + 1
+        assert 2 * y2 == n * n - 9 * n + 20
+        assert (2 * y2 >= math.comb(n, 2)) == (n >= 15)
